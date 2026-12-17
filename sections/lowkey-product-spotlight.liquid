@@ -1,0 +1,218 @@
+{% comment %}
+  Section contract.
+  Split layout: a lifestyle image on one side and one featured product on the other,
+  with its image, title, price and the swatches of its first swatch-enabled option.
+  @example
+  <!-- Lips photo next to the Espresso Martini box on the home page -->
+{% endcomment %}
+
+{% liquid
+  assign product = section.settings.product
+  assign accent = section.settings.accent_color
+%}
+
+<div class="section lowkey-spotlight" style="--lowkey-accent: {{ accent }}; --lowkey-spotlight-min-height: {{ section.settings.min_height }}px;">
+  <div class="lowkey-spotlight__lifestyle">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 750px) 43vw, 100vw', loading: 'lazy', class: 'lowkey-spotlight__lifestyle-image' }}
+    {%- else -%}
+      <img src="{{ 'lowkey-lips.webp' | asset_url }}" alt="" width="691" height="900" loading="lazy" class="lowkey-spotlight__lifestyle-image">
+    {%- endif -%}
+  </div>
+
+  <div class="lowkey-spotlight__product">
+    {%- liquid
+      assign product_image = section.settings.product_image | default: product.featured_media.preview_image
+    -%}
+    <a class="lowkey-spotlight__media" href="{{ product.url | default: '#' }}" tabindex="-1" aria-hidden="true">
+      {%- if product_image != blank -%}
+        {{ product_image | image_url: width: 1400 | image_tag: widths: '500, 800, 1100, 1400', sizes: '(min-width: 750px) 45vw, 90vw', loading: 'lazy', alt: '' }}
+      {%- else -%}
+        <img src="{{ 'lowkey-box-front.webp' | asset_url }}" alt="" width="1400" height="1153" loading="lazy">
+      {%- endif -%}
+    </a>
+
+    <div class="lowkey-spotlight__row">
+      <a class="lowkey-spotlight__title" href="{{ product.url | default: '#' }}">
+        {{- product.title | default: section.settings.fallback_title | escape -}}
+      </a>
+      {%- if product != blank -%}
+        <span class="lowkey-spotlight__price">{{ product.price | money }}</span>
+      {%- endif -%}
+    </div>
+
+    {%- if product != blank -%}
+      {%- liquid
+        assign swatch_option = null
+        for option in product.options_with_values
+          if option.values.first.swatch != blank
+            assign swatch_option = option
+            break
+          endif
+        endfor
+      -%}
+      {%- if swatch_option -%}
+        <ul class="lowkey-spotlight__swatches" aria-label="{{ swatch_option.name | escape }}">
+          {%- for value in swatch_option.values -%}
+            <li>
+              <a href="{{ value.variant.url | default: product.url }}" class="lowkey-spotlight__swatch">
+                {% render 'swatch', swatch: value.swatch, mode: 'unscaled', label: value.name %}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .lowkey-spotlight {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lowkey-spotlight__lifestyle {
+    position: relative;
+    min-height: 420px;
+  }
+
+  .lowkey-spotlight__lifestyle-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lowkey-spotlight__product {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 18px;
+    padding: 32px 20px 40px;
+    min-width: 0;
+  }
+
+  .lowkey-spotlight__media {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lowkey-spotlight__media img {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+  }
+
+  .lowkey-spotlight__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 16px;
+    color: var(--lowkey-accent);
+    font-family: var(--font-heading--family);
+    font-style: var(--font-heading--style);
+    font-weight: var(--font-heading--weight);
+    font-size: 1.375rem;
+    text-transform: uppercase;
+  }
+
+  .lowkey-spotlight__title {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .lowkey-spotlight__title:hover {
+    text-decoration: underline;
+  }
+
+  .lowkey-spotlight__price {
+    font-size: 1.25rem;
+  }
+
+  .lowkey-spotlight__swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lowkey-spotlight__swatch {
+    display: inline-flex;
+    --swatch-width: 28px;
+    --swatch-height: 28px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .lowkey-spotlight {
+      grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+      min-height: var(--lowkey-spotlight-min-height);
+    }
+
+    .lowkey-spotlight__product {
+      padding-block: 56px 72px;
+      padding-inline: 56px 120px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lowkey.names.product_spotlight",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:lowkey.settings.lifestyle_image"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:lowkey.settings.product"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "t:lowkey.settings.product_image",
+      "info": "t:lowkey.settings.product_image_info"
+    },
+    {
+      "type": "text",
+      "id": "fallback_title",
+      "label": "t:lowkey.settings.fallback_title",
+      "default": "Espresso Martini"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "t:lowkey.settings.accent_color",
+      "default": "#D42A2A"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "t:lowkey.settings.min_height",
+      "min": 480,
+      "max": 1000,
+      "step": 20,
+      "unit": "px",
+      "default": 800
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lowkey.names.product_spotlight",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

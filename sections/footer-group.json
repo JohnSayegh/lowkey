@@ -38,7 +38,7 @@
           "name": "t:names.menu",
           "settings": {
             "menu": "",
-            "heading": "BRAND",
+            "heading": "ABOUT",
             "menu_spacing": 12,
             "show_as_accordion": false,
             "accordion_icon": "caret",
@@ -110,7 +110,7 @@
       "settings": {
         "section_width": "page-width",
         "gap": 24,
-        "background_color": "{{ settings.color_palette.color3 }}",
+        "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 46,
         "padding-block-end": 36
       }
@@ -119,19 +119,19 @@
       "type": "logo",
       "name": "t:names.logo",
       "settings": {
-        "inverse": false,
+        "inverse": true,
         "font": "heading",
         "unit": "percent",
         "pixel_height": 48,
-        "percent_width": 100,
-        "custom_mobile_size": false,
+        "percent_width": 25,
+        "custom_mobile_size": true,
         "unit_mobile": "percent",
-        "percent_width_mobile": 100,
+        "percent_width_mobile": 60,
         "pixel_height_mobile": 120,
         "section_width": "page-width",
         "alignment_horizontal": "center",
-        "background_color": "{{ settings.color_palette.color3 }}",
-        "padding-block-start": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 72,
         "padding-block-end": 32
       }
     },
@@ -142,7 +142,7 @@
           "type": "footer-copyright",
           "name": "t:names.copyright",
           "settings": {
-            "show_powered_by": true,
+            "show_powered_by": false,
             "font_size": "0.75rem",
             "case": "none"
           },
@@ -166,7 +166,7 @@
         "section_width": "page-width",
         "gap": 24,
         "divider_thickness": 0,
-        "background_color": "{{ settings.color_palette.color3 }}",
+        "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
         "padding-block-end": 36
       }

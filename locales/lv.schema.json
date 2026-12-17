@@ -1143,5 +1143,55 @@
     "when_will_order_arrive": "Kad es saņemšu savu pasūtījumu?",
     "where_are_products_made": "Kur tiek ražoti jūsu produkti?",
     "disclosures": "Informācijas izpaušana"
+  },
+  "lowkey": {
+    "names": {
+      "hero": "Lowkey hero",
+      "link_band": "Lowkey link band",
+      "gigi_band": "Lowkey Gigi band",
+      "product_spotlight": "Lowkey product spotlight",
+      "story": "Lowkey story",
+      "moods": "Lowkey moods",
+      "mood": "Mood"
+    },
+    "settings": {
+      "image_left": "Left image",
+      "image_right": "Right image",
+      "logo_image": "Logo",
+      "logo_image_info": "Uses the built-in red Lowkey logo when empty",
+      "character_image": "Illustration",
+      "tagline": "Tagline",
+      "accent_color": "Accent color",
+      "frame_color": "Frame color",
+      "panel_color": "Panel color",
+      "min_height": "Minimum height",
+      "text": "Text",
+      "text_color": "Text color",
+      "link": "Link",
+      "repeat_count": "Repeat count",
+      "image_height": "Illustration height",
+      "lifestyle_image": "Lifestyle image",
+      "product": "Product",
+      "product_image": "Product image",
+      "product_image_info": "Uses the product's featured image when empty",
+      "fallback_title": "Title when no product is selected",
+      "heading": "Heading",
+      "lead": "Lead text",
+      "body": "Body",
+      "button_label": "Button label",
+      "caption": "Caption",
+      "default_asset": "Built-in illustration",
+      "helvetica_stack": "Use Helvetica Neue brand type",
+      "helvetica_stack_info": "Uses Helvetica Neue where the device has it, then Helvetica and Arial. Overrides the fonts above.",
+      "italic_type": "Set all text in italic"
+    },
+    "options": {
+      "excited": "Excited",
+      "in_love": "In love",
+      "shocked": "Shocked",
+      "jumping": "Jumping",
+      "too_cool": "Too cool",
+      "front": "Front"
+    }
   }
 }
