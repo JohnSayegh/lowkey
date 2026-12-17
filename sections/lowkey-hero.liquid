@@ -1,0 +1,237 @@
+{% comment %}
+  Section contract.
+  Lowkey home hero: a three-column composition with a lifestyle image, a centre panel
+  (logo, Gigi illustration and tagline) and a framed second image. Stacks on mobile.
+  @example
+  <!-- Add "Lowkey hero" to the home page and pick the two images in the editor -->
+{% endcomment %}
+
+{% liquid
+  assign accent = section.settings.accent_color
+  assign logo_image = section.settings.logo_image
+%}
+
+<div class="section lowkey-hero spacing-style" style="{% render 'spacing-style', settings: section.settings %}; --lowkey-accent: {{ accent }}; --lowkey-frame: {{ section.settings.frame_color }}; --lowkey-hero-min-height: {{ section.settings.min_height }}px;">
+  <div class="lowkey-hero__media">
+    {%- if section.settings.image_left != blank -%}
+      {{
+        section.settings.image_left
+        | image_url: width: 1600
+        | image_tag:
+          widths: '600, 900, 1200, 1600',
+          sizes: '(min-width: 750px) 38vw, 100vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          class: 'lowkey-hero__image'
+      }}
+    {%- else -%}
+      <img src="{{ 'lowkey-hero-martini.webp' | asset_url }}" alt="" width="662" height="826" class="lowkey-hero__image" loading="eager">
+    {%- endif -%}
+  </div>
+
+  <div class="lowkey-hero__center">
+    <h1 class="lowkey-hero__logo">
+      {%- if logo_image != blank -%}
+        {{ logo_image | image_url: width: 720 | image_tag: widths: '360, 720', sizes: '(min-width: 750px) 22vw, 70vw', alt: shop.name }}
+      {%- else -%}
+        <img src="{{ 'lowkey-logo-red.png' | asset_url }}" alt="{{ shop.name | escape }}" width="900" height="307">
+      {%- endif -%}
+    </h1>
+    {%- if section.settings.character_image != blank -%}
+      {{ section.settings.character_image | image_url: width: 600 | image_tag: widths: '300, 600', sizes: '200px', loading: 'eager', class: 'lowkey-hero__character' }}
+    {%- else -%}
+      <img src="{{ 'lowkey-gigi-front.webp' | asset_url }}" alt="" width="308" height="700" class="lowkey-hero__character" loading="eager">
+    {%- endif -%}
+    {%- if section.settings.tagline != blank -%}
+      <p class="lowkey-hero__tagline">{{ section.settings.tagline | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="lowkey-hero__frame">
+    {%- if section.settings.image_right != blank -%}
+      {{
+        section.settings.image_right
+        | image_url: width: 1600
+        | image_tag:
+          widths: '600, 900, 1200, 1600',
+          sizes: '(min-width: 750px) 38vw, 100vw',
+          loading: 'eager',
+          class: 'lowkey-hero__image'
+      }}
+    {%- else -%}
+      <img src="{{ 'lowkey-hero-boots.webp' | asset_url }}" alt="" width="736" height="1152" class="lowkey-hero__image" loading="eager">
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .lowkey-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lowkey-hero__media,
+  .lowkey-hero__frame {
+    position: relative;
+    min-height: 420px;
+  }
+
+  .lowkey-hero__frame {
+    padding: 16px;
+    background: var(--lowkey-frame);
+  }
+
+  .lowkey-hero__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lowkey-hero__media .lowkey-hero__image {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lowkey-hero__center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 20px;
+    min-width: 0;
+  }
+
+  .lowkey-hero__logo {
+    margin: 0;
+    width: 100%;
+  }
+
+  .lowkey-hero__logo img {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  .lowkey-hero__character {
+    width: auto;
+    height: 220px;
+    mix-blend-mode: multiply;
+  }
+
+  .lowkey-hero__tagline {
+    margin: 0;
+    align-self: stretch;
+    color: var(--lowkey-accent);
+    font-family: var(--font-heading--family);
+    font-style: var(--font-heading--style);
+    font-weight: var(--font-heading--weight);
+    font-size: 0.875rem;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+
+  @media screen and (min-width: 750px) {
+    .lowkey-hero {
+      grid-template-columns: minmax(0, 37.5fr) minmax(0, 25fr) minmax(0, 37.5fr);
+      min-height: var(--lowkey-hero-min-height);
+    }
+
+    .lowkey-hero__frame {
+      padding: 28px;
+    }
+
+    .lowkey-hero__character {
+      height: 260px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lowkey.names.hero",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_left",
+      "label": "t:lowkey.settings.image_left"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "t:lowkey.settings.logo_image",
+      "info": "t:lowkey.settings.logo_image_info"
+    },
+    {
+      "type": "image_picker",
+      "id": "character_image",
+      "label": "t:lowkey.settings.character_image"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "t:lowkey.settings.tagline",
+      "default": "This, this is Gigi. Gigi is a jigger, and she believes that you deserve a treat… sipped or glossed"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right",
+      "label": "t:lowkey.settings.image_right"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "t:lowkey.settings.accent_color",
+      "default": "#D42A2A"
+    },
+    {
+      "type": "color",
+      "id": "frame_color",
+      "label": "t:lowkey.settings.frame_color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "t:lowkey.settings.min_height",
+      "min": 480,
+      "max": 1000,
+      "step": 20,
+      "unit": "px",
+      "default": 800
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lowkey.names.hero",
+      "category": "t:categories.banners"
+    }
+  ]
+}
+{% endschema %}

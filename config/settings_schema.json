@@ -116,6 +116,20 @@
         "label": "t:options.accent"
       },
       {
+        "type": "checkbox",
+        "id": "type_helvetica_stack",
+        "label": "t:lowkey.settings.helvetica_stack",
+        "info": "t:lowkey.settings.helvetica_stack_info",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "type_italic",
+        "label": "t:lowkey.settings.italic_type",
+        "default": false,
+        "visible_if": "{{ settings.type_helvetica_stack }}"
+      },
+      {
         "type": "header",
         "content": "t:content.text_presets"
       },

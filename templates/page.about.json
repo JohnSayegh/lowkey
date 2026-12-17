@@ -1,0 +1,113 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "story": {
+      "type": "lowkey-story",
+      "settings": {
+        "heading": "This, this is Gigi.",
+        "lead": "Gigi is a jigger, and she believes that you deserve a treat… sipped or glossed.",
+        "body": "<p>[Brand story: who started Lowkey, why cocktails, and what Beauty on the Rocks means to you.]</p>",
+        "button_label": "Shop the menu",
+        "button_link": "shopify://collections/all",
+        "accent_color": "#EC3A39",
+        "panel_color": "#EBC8C5"
+      }
+    },
+    "band": {
+      "type": "lowkey-link-band",
+      "settings": {
+        "text": "Sipped or glossed",
+        "link": "shopify://collections/all",
+        "background_color": "#EC3A39",
+        "text_color": "#FFFFFF"
+      }
+    },
+    "moods": {
+      "type": "lowkey-moods",
+      "settings": {
+        "heading": "Gigi's moods",
+        "accent_color": "#D42A2A",
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      },
+      "blocks": {
+        "mood_0": {
+          "type": "mood",
+          "settings": {
+            "default_asset": "lowkey-gigi-excited.webp",
+            "caption": "Excited"
+          }
+        },
+        "mood_1": {
+          "type": "mood",
+          "settings": {
+            "default_asset": "lowkey-gigi-happyinlove.webp",
+            "caption": "In love"
+          }
+        },
+        "mood_2": {
+          "type": "mood",
+          "settings": {
+            "default_asset": "lowkey-gigi-shocked.webp",
+            "caption": "Shocked"
+          }
+        },
+        "mood_3": {
+          "type": "mood",
+          "settings": {
+            "default_asset": "lowkey-gigi-jumping.webp",
+            "caption": "Jumping"
+          }
+        },
+        "mood_4": {
+          "type": "mood",
+          "settings": {
+            "default_asset": "lowkey-gigi-side.webp",
+            "caption": "Too cool"
+          }
+        }
+      },
+      "block_order": [
+        "mood_0",
+        "mood_1",
+        "mood_2",
+        "mood_3",
+        "mood_4"
+      ]
+    },
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "page-content"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 60,
+        "padding-block-end": 60
+      }
+    }
+  },
+  "order": [
+    "story",
+    "band",
+    "moods",
+    "main"
+  ]
+}

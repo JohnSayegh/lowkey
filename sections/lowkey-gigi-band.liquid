@@ -1,0 +1,122 @@
+{% comment %}
+  Section contract.
+  A tinted band that repeats one line-art illustration (Gigi walking) across the page.
+  The illustration is multiplied onto the band colour so its white ground disappears.
+  @example
+  <!-- Gigi walking band above the footer on the home page -->
+{% endcomment %}
+
+{% liquid
+  assign repeat_count = section.settings.repeat_count
+%}
+
+<div
+  class="section lowkey-gigi-band spacing-style"
+  style="{% render 'spacing-style', settings: section.settings %}; --lowkey-band-bg: {{ section.settings.background_color }}; --lowkey-gigi-height: {{ section.settings.image_height }}px;"
+>
+  {%- for i in (1..repeat_count) -%}
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 900 | image_tag: widths: '450, 900', sizes: '33vw', loading: 'lazy', alt: '', class: 'lowkey-gigi-band__image' }}
+    {%- else -%}
+      <img src="{{ 'lowkey-gigi-walk-row.webp' | asset_url }}" alt="" width="1400" height="896" loading="lazy" class="lowkey-gigi-band__image">
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+
+{% stylesheet %}
+  .lowkey-gigi-band {
+    display: flex;
+    justify-content: space-around;
+    gap: 12px;
+    overflow: hidden;
+    padding-inline: 24px;
+    background: var(--lowkey-band-bg);
+  }
+
+  .lowkey-gigi-band__image {
+    flex: 0 1 auto;
+    min-width: 0;
+    width: auto;
+    height: var(--lowkey-gigi-height);
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  @media screen and (max-width: 749px) {
+    .lowkey-gigi-band__image:not(:first-child) {
+      display: none;
+    }
+
+    .lowkey-gigi-band__image {
+      width: 100%;
+      height: auto;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lowkey.names.gigi_band",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:lowkey.settings.character_image"
+    },
+    {
+      "type": "range",
+      "id": "repeat_count",
+      "label": "t:lowkey.settings.repeat_count",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "t:lowkey.settings.image_height",
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 210
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "default": "#EBC8C5"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lowkey.names.gigi_band",
+      "category": "t:categories.decorative"
+    }
+  ]
+}
+{% endschema %}
