@@ -21,6 +21,8 @@
         "campaign": true,
         "headline": "Beauty on",
         "emphasis": "the Rocks",
+        "photo_alt": "Two Lowkey glosses nestled in an ice-filled coupe with red cherries",
+        "menu": "Espresso Martini, Cosmo, On Ice, Neat",
         "button_label": "Shop the glosses"
       }
     },
@@ -312,6 +314,9 @@
         "heading": "The",
         "emphasis": "Gloss",
         "suffix": "Bar",
+        "add": "Add to bag",
+        "coming": "Coming soon",
+        "find": "Find my shade",
         "shade_finder": true
       },
       "blocks": {
@@ -365,6 +370,7 @@
         "meet_gigi": true,
         "heading": "Meet",
         "emphasis": "Gigi.",
+        "photo_alt": "Close-up of glossy lips and a cherry-red manicure",
         "lead": "She’s a cocktail jigger in knee-high boots and the face of Lowkey. Her only rule? You deserve a treat, sipped or glossed.",
         "body": "<p>Our lip gloss menu takes its cues from the bar. Tell Gigi your mood and she’ll pick your order.</p>",
         "button_label": "Let Gigi pick",
@@ -378,6 +384,8 @@
         "collection": "merch",
         "heading": "Lowkey",
         "emphasis": "Merch",
+        "add": "Add to bag",
+        "coming": "Coming soon",
         "shade_finder": false
       },
       "blocks": {
