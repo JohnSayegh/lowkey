@@ -1,0 +1,193 @@
+{% comment %}
+  Section contract.
+  The Lowkey homepage footer uses Shopify's customer form for newsletter consent.
+  @example
+  <!-- Homepage only. Choose menus in the theme editor to override the campaign links. -->
+{% endcomment %}
+
+{% render 'lowkey-styles' %}
+
+{% assign foot = section.settings %}
+{% render 'contrast-override', background_color: foot.background_color, text_color: foot.text_color, section_id: section.id %}
+<div class="lk lk-footer color-custom-{{ section.id }}">
+  <div class="lk-footer__links">
+    <nav aria-label="{{ foot.shop_label | escape }}">
+      <h2 class="lk-label">{{ foot.shop_label | escape }}</h2>
+      {% if foot.menu != blank %}
+        {% for link in foot.menu.links %}
+          <a href="{{ link.url | escape }}">{{ link.title | escape }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="#gloss-bar">{{ foot.glosses | escape }}</a>
+        <a href="#merch">{{ foot.merch | escape }}</a>
+      {% endif %}
+      <button type="button" class="lk-plain" on:click="#lowkey-home/showWishlist" data-wishlist-trigger hidden>
+        {{ 'lowkey.wishlist' | t }}
+      </button>
+    </nav>
+    <nav aria-label="{{ shop.name | escape }}">
+      <h2 class="lk-label">{{ shop.name | escape }}</h2>
+      {% if foot.info_menu != blank %}
+        {% for link in foot.info_menu.links %}
+          <a href="{{ link.url | escape }}">{{ link.title | escape }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="#about">{{ foot.story | escape }}</a>
+        <a href="#gloss-bar" data-lk-finder>{{ foot.find | escape }}</a>
+        <a href="{{ routes.search_url }}">{{ 'content.search' | t }}</a>
+      {% endif %}
+    </nav>
+    <div class="lk-footer__letter">
+      <h2 class="lk-label">{{ foot.heading | escape }}</h2>
+      {% if foot.note != blank %}<p>{{ foot.note | escape }}</p>{% endif %}
+      {% assign form_id = 'Newsletter-' | append: section.id %}
+      {% form 'customer', id: form_id %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="lk-footer__field">
+          <label class="visually-hidden" for="Email-{{ section.id }}">{{ 'blocks.email_signup.label' | t }}</label>
+          <input type="email" id="Email-{{ section.id }}" name="contact[email]" autocomplete="email"
+            placeholder="{{ 'blocks.email_signup.placeholder' | t | escape }}" required
+            {% if form.errors %}aria-invalid="true" aria-describedby="Error-{{ section.id }}"{% endif %}>
+          <button type="submit" class="lk-plain">{{ foot.button_label | escape }}</button>
+        </div>
+        {% if form.errors %}
+          <div role="alert" id="Error-{{ section.id }}">{{ form.errors | default_errors }}</div>
+        {% elsif form.posted_successfully? %}
+          <p role="status">{{ 'blocks.email_signup.success' | t }}</p>
+        {% endif %}
+      {% endform %}
+    </div>
+  </div>
+  <a class="lk-footer__brand" href="{{ routes.root_url }}" aria-label="{{ 'accessibility.home_logo_alt' | t: store_name: shop.name | escape }}">
+    {% assign logo = foot.logo | default: settings.logo_inverse %}
+    {% if logo != blank %}
+      {{ logo | image_url: width: 1800 | image_tag: widths: '360, 720, 960, 1440, 1800', sizes: '46vw', loading: 'lazy', alt: shop.name }}
+    {% else %}
+      <img class="lk-footer__wordmark" src="{{ 'lowkey-wordmark.svg' | asset_url }}" width="790" height="260" loading="lazy" alt="{{ shop.name | escape }}">
+    {% endif %}
+  </a>
+  <div class="lk-footer__end">
+    <span>© {{ shop.name | escape }} {{ 'now' | date: '%Y' }}</span>
+    {% for policy in shop.policies %}
+      {% if policy != blank %}<a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a>{% endif %}
+    {% endfor %}
+    <a href="#MainContent">{{ foot.top | escape }}</a>
+  </div>
+</div>
+
+{% stylesheet %}
+  .lk.lk-footer {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    padding: clamp(3.5rem,5vw,6.5rem) var(--lk-gutter) 1.5rem;
+  }
+  .lk-footer__links { display: grid; grid-template-columns: 1fr 1.35fr 1.5fr; gap: 2rem; }
+  .lk-footer__links > * { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; font-size: 1.05rem; min-width: 0; }
+  .lk-footer__links .lk-label { color: inherit; margin-block-end: .9rem; }
+  .lk-footer a:hover, .lk-footer button:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .lk-footer__letter form { width: 100%; }
+  .lk-footer__field { display: flex; align-items: center; border-bottom: 1px solid currentColor; margin-block: .75rem; }
+  .lk-footer__field input { flex: 1; background: transparent; border: 0; padding: 0; color: inherit; font: inherit; min-width: 0; }
+  .lk-footer__field input::placeholder { color: currentColor; opacity: .88; }
+  .lk-footer__field .lk-plain { flex: none; min-width: 44px; min-height: 2.8rem; max-width: 50%; font-size: .875rem; text-transform: uppercase; font-weight: 600; }
+  .lk-footer__brand { display: block; width: 46%; margin: 5.8vw auto 3.4vw; }
+  .lk-footer__wordmark { filter: brightness(0) invert(1); }
+  .lk-footer__end { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid #fff8; padding-top: 1.2rem; font-size: .9rem; }
+  @media (max-width: 760px) {
+    .lk.lk-footer { padding-top: 2.8rem; }
+    .lk-footer__links { grid-template-columns: 1fr 1fr; gap: 2.2rem; }
+    .lk-footer__links > * { font-size: 1rem; }
+    .lk-footer__links .lk-label { margin-bottom: .4rem; }
+    .lk-footer__letter { grid-row: 1; grid-column: 1/-1; }
+    .lk-footer__brand { width: 51%; margin-block: 3rem 2rem; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lowkey.names.footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:settings.logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:settings.menu"
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "t:lowkey.settings.menu_shop",
+      "default": "Shop"
+    },
+    {
+      "type": "text",
+      "id": "glosses",
+      "label": "t:lowkey.settings.glosses",
+      "default": "Lip glosses"
+    },
+    {
+      "type": "text",
+      "id": "merch",
+      "label": "t:lowkey.settings.menu_merch",
+      "default": "Merch"
+    },
+    {
+      "type": "link_list",
+      "id": "info_menu",
+      "label": "t:settings.navigation"
+    },
+    {
+      "type": "text",
+      "id": "story",
+      "label": "t:lowkey.settings.menu_story",
+      "default": "Meet Gigi"
+    },
+    {
+      "type": "text",
+      "id": "find",
+      "label": "t:lowkey.settings.find",
+      "default": "Find my shade"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:lowkey.settings.heading",
+      "default": "Get on the list"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "t:lowkey.settings.note",
+      "default": "First dibs on new shades and drops."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:lowkey.settings.button_label",
+      "default": "Join"
+    },
+    {
+      "type": "text",
+      "id": "top",
+      "label": "t:lowkey.settings.top",
+      "default": "Back to top"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "default": "#df202c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:lowkey.settings.text_color",
+      "default": "#fff9f8"
+    }
+  ]
+}
+{% endschema %}

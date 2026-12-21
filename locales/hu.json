@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "Gigi sétájának szüneteltetése",
-    "resume_walk": "Gigi sétájának folytatása"
+    "resume_walk": "Gigi sétájának folytatása",
+    "wishlist": "Kívánságlista",
+    "wishlist_empty": "A termék mentéséhez érintsd meg a szívet."
   },
   "blocks": {
     "load_video": "Videó betöltése: {{ description }}",

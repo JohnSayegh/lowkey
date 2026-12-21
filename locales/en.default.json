@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "Pause Gigi’s walk",
-    "resume_walk": "Resume Gigi’s walk"
+    "resume_walk": "Resume Gigi’s walk",
+    "wishlist": "Wishlist",
+    "wishlist_empty": "Tap the heart on a product to save it here."
   },
   "accessibility": {
     "account": "Account",

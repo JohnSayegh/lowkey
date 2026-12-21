@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "Gigi’s wandeling pauzeren",
-    "resume_walk": "Gigi’s wandeling hervatten"
+    "resume_walk": "Gigi’s wandeling hervatten",
+    "wishlist": "Verlanglijst",
+    "wishlist_empty": "Tik op het hartje bij een product om het hier op te slaan."
   },
   "blocks": {
     "load_video": "Video laden: {{ description }}",

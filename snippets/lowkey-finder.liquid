@@ -1,0 +1,70 @@
+{% doc %}
+  Two-step shade matching. The result uses the current shelf card and its Shopify form.
+  @param {section} section - The Gloss Bar
+  @example
+  {% render 'lowkey-finder', section: section %}
+{% enddoc %}
+
+{% render 'lowkey-styles' %}
+
+{% assign quiz = section.settings %}
+<lowkey-finder>
+  <dialog class="lk-modal lk-quiz" ref="popup" aria-label="{{ quiz.find | escape }}">
+    <button type="button" class="lk-plain lk-close" on:click="/close" aria-label="{{ 'accessibility.close_dialog' | t | escape }}">
+      {% render 'lowkey-icon', name: 'close' %}
+    </button>
+    <div ref="tone">
+      <img class="lk-quiz__gigi" src="{{ 'lowkey-gigi-front.webp' | asset_url }}" width="308" height="700" alt="" loading="lazy">
+      <div class="lk-label">{{ quiz.find | escape }} · 1 / 2</div>
+      <h3 class="lk-title" tabindex="-1">{{ quiz.question1 | escape }}</h3>
+      <button type="button" class="lk-plain lk-option" on:click="/selectBrown"><i class="lk-brown"></i>{{ quiz.brown | escape }}</button>
+      <button type="button" class="lk-plain lk-option" on:click="/selectPink"><i class="lk-pink"></i>{{ quiz.pink | escape }}</button>
+    </div>
+    <div ref="mood" hidden>
+      <img class="lk-quiz__gigi" src="{{ 'lowkey-gigi-excited.webp' | asset_url }}" width="308" height="700" alt="" loading="lazy">
+      <div class="lk-label">{{ quiz.find | escape }} · 2 / 2</div>
+      <h3 class="lk-title" tabindex="-1">{{ quiz.question2 | escape }}</h3>
+      <button type="button" class="lk-plain lk-option" on:click="/evening">{% render 'lowkey-icon', name: 'martini' %}{{ quiz.night | escape }}</button>
+      <button type="button" class="lk-plain lk-option" on:click="/day">{% render 'lowkey-icon', name: 'spark' %}{{ quiz.day | escape }}</button>
+      <button type="button" class="lk-plain lk-underlined" on:click="/start">{{ 'actions.back' | t }}</button>
+    </div>
+    <div ref="result" hidden>
+      <div class="lk-result__art" ref="photo"></div>
+      <div class="lk-label">{{ quiz.result | escape }}</div>
+      <h3 class="lk-title" ref="title" tabindex="-1"></h3>
+      <p ref="pairing"></p>
+      <button type="button" class="button lk-button" ref="buy" on:click="/buy"></button>
+      <div class="lk-result__links">
+        <a ref="link" href="#gloss-bar">{{ quiz.view | escape }}</a>
+        <button type="button" class="lk-plain lk-underlined" on:click="/start">{{ quiz.again | escape }}</button>
+      </div>
+    </div>
+  </dialog>
+</lowkey-finder>
+
+{% stylesheet %}
+  .lk .lk-quiz { padding: 2.7rem min(8vw,3rem) 2.4rem; }
+  .lk-quiz .lk-label { color: var(--lk-red); }
+  .lk-quiz .lk-title { margin-block: .85rem 1.6rem; font-size: clamp(2.35rem,3.4vw,3.2rem); }
+  .lk-quiz__gigi { width: auto; height: 7.25rem; margin: 0 auto 1.5rem; mix-blend-mode: multiply; }
+  .lk-quiz .lk-option {
+    display: flex;
+    width: 100%;
+    padding: .95rem 1.25rem;
+    border: 1px solid var(--lk-line);
+    border-radius: .55rem;
+    gap: 1rem;
+    justify-content: flex-start;
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+  .lk-quiz .lk-option:hover { background: #ffeded; border-color: var(--lk-red); }
+  .lk-option + button { margin-block-start: .85rem; }
+  .lk-option i, .lk-option svg { color: var(--lk-red); width: 2.2rem; height: 2.2rem; border-radius: 50%; }
+  .lk-brown { background: radial-gradient(circle at 36% 27%,#ffc3ac,#aa5545 23%,#77392f 80%); }
+  .lk-pink { background: radial-gradient(circle at 36% 27%,#fff,#f7cdc9 23%,#eeb2b5 80%); }
+  .lk-result__art { width: min(12.7rem,80%); border-radius: 50%; overflow: hidden; margin: 0 auto 1.6rem; }
+  .lk-quiz .lk-button { margin-block-start: 1.5rem; width: 100%; }
+  .lk-result__links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-block-start: 1rem; }
+  .lk-quiz .lk-result__links a { text-decoration: underline; text-underline-offset: .32em; }
+{% endstylesheet %}

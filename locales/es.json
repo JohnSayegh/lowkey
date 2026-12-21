@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "Pausar el paseo de Gigi",
-    "resume_walk": "Reanudar el paseo de Gigi"
+    "resume_walk": "Reanudar el paseo de Gigi",
+    "wishlist": "Favoritos",
+    "wishlist_empty": "Toca el corazón de un producto para guardarlo aquí."
   },
   "blocks": {
     "load_video": "Cargar video: {{ description }}",

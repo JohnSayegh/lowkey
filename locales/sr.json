@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "Паузирај шетњу Џиџи",
-    "resume_walk": "Настави шетњу Џиџи"
+    "resume_walk": "Настави шетњу Џиџи",
+    "wishlist": "Листа жеља",
+    "wishlist_empty": "Додирните срце на производу да бисте га сачували овде."
   },
   "accessibility": {
     "account": "Nalog",

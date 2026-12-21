@@ -2,9 +2,14 @@
   Section contract.
   Brand story split: a large uppercase heading, a lead line, rich text and a button on one
   side, and an illustration on a tinted panel on the other. Used on the About page.
+  The optional homepage layout uses the campaign photography and typography.
   @example
   <!-- "This, this is Gigi." opening of the About page -->
 {% endcomment %}
+
+{% if section.settings.meet_gigi %}
+  {% render 'lowkey-intro', section: section %}
+{% else %}
 
 <div class="section lowkey-story" style="--lowkey-accent: {{ section.settings.accent_color }}; --lowkey-panel: {{ section.settings.panel_color }};">
   <div class="lowkey-story__text">
@@ -29,6 +34,7 @@
     {%- endif -%}
   </div>
 </div>
+{% endif %}
 
 {% stylesheet %}
   .lowkey-story {
@@ -107,6 +113,31 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "meet_gigi",
+      "label": "t:lowkey.settings.meet_gigi",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "t:lowkey.settings.lifestyle_image",
+      "visible_if": "{{ section.settings.meet_gigi }}"
+    },
+    {
+      "type": "text",
+      "id": "photo_alt",
+      "label": "t:settings.video_alt_text",
+      "default": "Close-up of glossy lips and a cherry-red manicure",
+      "visible_if": "{{ section.settings.meet_gigi and section.settings.photo == blank }}"
+    },
+    {
+      "type": "text",
+      "id": "emphasis",
+      "label": "t:lowkey.settings.emphasis",
+      "default": "Gigi."
+    },
     {
       "type": "text",
       "id": "heading",

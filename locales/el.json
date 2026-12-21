@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "Παύση της βόλτας της Gigi",
-    "resume_walk": "Συνέχιση της βόλτας της Gigi"
+    "resume_walk": "Συνέχιση της βόλτας της Gigi",
+    "wishlist": "Αγαπημένα",
+    "wishlist_empty": "Πάτησε την καρδιά σε ένα προϊόν για να το αποθηκεύσεις εδώ."
   },
   "blocks": {
     "load_video": "Φόρτωση βίντεο: {{ description }}",

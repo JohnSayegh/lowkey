@@ -7,11 +7,13 @@
 
 {% liquid
   assign repeat_count = section.settings.repeat_count
+  assign slot = section.id | split: '__' | last
   assign brightness = section.settings.background_color | color_brightness
   render 'contrast-override', background_color: section.settings.background_color, section_id: section.id, preset: 'ui'
 %}
 
 <div
+  {% if slot == 'lowkey_gigi_band' %}id="gigi-walk"{% endif %}
   class="lowkey-gigi-band spacing-style color-custom-{{ section.id }}{% unless section.settings.walking %} lowkey-gigi-band--row{% endunless %}"
   style="{% render 'spacing-style', settings: section.settings %} --lowkey-gigi-height: {{ section.settings.image_height }}px;"
 >
@@ -58,6 +60,8 @@
 </div>
 
 {% stylesheet %}
+  .lowkey-gigi-band { scroll-margin-block-start: var(--header-height, 5rem); }
+
   .lowkey-walk {
     display: block;
     position: relative;

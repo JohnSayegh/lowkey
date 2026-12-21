@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "השהיית ההליכה של ג׳יג׳י",
-    "resume_walk": "המשך ההליכה של ג׳יג׳י"
+    "resume_walk": "המשך ההליכה של ג׳יג׳י",
+    "wishlist": "מועדפים",
+    "wishlist_empty": "כדי לשמור מוצר כאן יש ללחוץ על הלב שלידו."
   },
   "accessibility": {
     "account": "חשבון",

@@ -12,12 +12,16 @@
     "lowkey_hero": {
       "type": "lowkey-hero",
       "settings": {
-        "tagline": "This, this is Gigi. Gigi is a jigger, and she believes that you deserve a treat… sipped or glossed",
-        "accent_color": "#D42A2A",
+        "tagline": "Cocktail-inspired lip glosses, served with a twist.",
+        "accent_color": "#df202c",
         "frame_color": "#111111",
         "min_height": 800,
         "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-end": 0,
+        "campaign": true,
+        "headline": "Beauty on",
+        "emphasis": "the Rocks",
+        "button_label": "Shop the glosses"
       }
     },
     "product_list_8kR3Hb": {
@@ -267,7 +271,8 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 96,
         "padding-block-end": 96
-      }
+      },
+      "disabled": true
     },
     "lowkey_shop_more": {
       "type": "lowkey-link-band",
@@ -276,7 +281,8 @@
         "link": "shopify://collections/all",
         "background_color": "#EC3A39",
         "text_color": "#FFFFFF"
-      }
+      },
+      "disabled": true
     },
     "lowkey_spotlight": {
       "type": "lowkey-product-spotlight",
@@ -285,7 +291,8 @@
         "fallback_title": "Espresso Martini",
         "accent_color": "#D42A2A",
         "min_height": 800
-      }
+      },
+      "disabled": true
     },
     "lowkey_gigi_band": {
       "type": "lowkey-gigi-band",
@@ -297,13 +304,132 @@
         "padding-block-start": 0,
         "padding-block-end": 0
       }
+    },
+    "gloss_bar": {
+      "type": "lowkey-shelf",
+      "settings": {
+        "collection": "glosses",
+        "heading": "The",
+        "emphasis": "Gloss",
+        "suffix": "Bar",
+        "shade_finder": true
+      },
+      "blocks": {
+        "glosses_1": {
+          "type": "feature",
+          "settings": {
+            "product": "espresso-martini",
+            "fallback_title": "Espresso Martini",
+            "art": "espresso",
+            "pairing": "That rich brown and a late night go together."
+          }
+        },
+        "glosses_2": {
+          "type": "feature",
+          "settings": {
+            "product": "cosmo",
+            "fallback_title": "Cosmo",
+            "art": "cosmo",
+            "pairing": "A little pink shine is just right for a night out."
+          }
+        },
+        "glosses_3": {
+          "type": "feature",
+          "settings": {
+            "product": "on-ice",
+            "fallback_title": "On Ice",
+            "art": "ice",
+            "pairing": "A hint of brown keeps your laid-back look warm."
+          }
+        },
+        "glosses_4": {
+          "type": "feature",
+          "settings": {
+            "product": "neat",
+            "fallback_title": "Neat",
+            "art": "neat",
+            "pairing": "Soft pink on bare lips. Easy, just like your plans."
+          }
+        }
+      },
+      "block_order": [
+        "glosses_1",
+        "glosses_2",
+        "glosses_3",
+        "glosses_4"
+      ]
+    },
+    "lowkey_intro": {
+      "type": "lowkey-story",
+      "settings": {
+        "meet_gigi": true,
+        "heading": "Meet",
+        "emphasis": "Gigi.",
+        "lead": "She’s a cocktail jigger in knee-high boots and the face of Lowkey. Her only rule? You deserve a treat, sipped or glossed.",
+        "body": "<p>Our lip gloss menu takes its cues from the bar. Tell Gigi your mood and she’ll pick your order.</p>",
+        "button_label": "Let Gigi pick",
+        "accent_color": "#df202c",
+        "panel_color": "#f8d5dd"
+      }
+    },
+    "lowkey_merch": {
+      "type": "lowkey-shelf",
+      "settings": {
+        "collection": "merch",
+        "heading": "Lowkey",
+        "emphasis": "Merch",
+        "shade_finder": false
+      },
+      "blocks": {
+        "merch_1": {
+          "type": "feature",
+          "settings": {
+            "product": "blush-tee",
+            "fallback_title": "Blush Tee",
+            "art": "pink_tee"
+          }
+        },
+        "merch_2": {
+          "type": "feature",
+          "settings": {
+            "product": "cherry-tee",
+            "fallback_title": "Cherry Tee",
+            "art": "red_tee"
+          }
+        },
+        "merch_3": {
+          "type": "feature",
+          "settings": {
+            "product": "gigi-jigger",
+            "fallback_title": "Gigi Jigger",
+            "art": "jigger"
+          }
+        },
+        "merch_4": {
+          "type": "feature",
+          "settings": {
+            "product": "gloss-pouch",
+            "fallback_title": "Gloss Pouch",
+            "art": "pouch"
+          }
+        }
+      },
+      "block_order": [
+        "merch_1",
+        "merch_2",
+        "merch_3",
+        "merch_4"
+      ]
     }
   },
   "order": [
     "lowkey_hero",
+    "gloss_bar",
+    "lowkey_intro",
+    "lowkey_merch",
+    "lowkey_gigi_band",
     "product_list_8kR3Hb",
     "lowkey_shop_more",
-    "lowkey_spotlight",
-    "lowkey_gigi_band"
+    "lowkey_spotlight"
   ]
 }

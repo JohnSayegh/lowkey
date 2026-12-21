@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "Pristabdyti Gigi pasivaikščiojimą",
-    "resume_walk": "Tęsti Gigi pasivaikščiojimą"
+    "resume_walk": "Tęsti Gigi pasivaikščiojimą",
+    "wishlist": "Norų sąrašas",
+    "wishlist_empty": "Bakstelėkite prekės širdelę, kad ją čia išsaugotumėte."
   },
   "blocks": {
     "load_video": "Įkelti vaizdo įrašą „{{ description }}“",

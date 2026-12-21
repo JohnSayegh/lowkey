@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "Jeda langkah Gigi",
-    "resume_walk": "Lanjutkan langkah Gigi"
+    "resume_walk": "Lanjutkan langkah Gigi",
+    "wishlist": "Favorit",
+    "wishlist_empty": "Ketuk ikon hati pada produk untuk menyimpannya di sini."
   },
   "blocks": {
     "load_video": "Muat video: {{ description }}",

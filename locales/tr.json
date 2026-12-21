@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "Gigi’nin yürüyüşünü duraklat",
-    "resume_walk": "Gigi’nin yürüyüşünü sürdür"
+    "resume_walk": "Gigi’nin yürüyüşünü sürdür",
+    "wishlist": "Favoriler",
+    "wishlist_empty": "Bir ürünü buraya kaydetmek için üzerindeki kalbe dokunun."
   },
   "blocks": {
     "load_video": "Videoyu yükle: {{ description }}",

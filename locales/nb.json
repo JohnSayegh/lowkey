@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "Sett Gigis gåtur på pause",
-    "resume_walk": "Fortsett Gigis gåtur"
+    "resume_walk": "Fortsett Gigis gåtur",
+    "wishlist": "Ønskeliste",
+    "wishlist_empty": "Trykk på hjertet ved et produkt for å lagre det her."
   },
   "blocks": {
     "load_video": "Last inn video: {{ description }}",

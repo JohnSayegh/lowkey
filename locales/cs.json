@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "Pozastavit chůzi Gigi",
-    "resume_walk": "Pokračovat v chůzi Gigi"
+    "resume_walk": "Pokračovat v chůzi Gigi",
+    "wishlist": "Oblíbené",
+    "wishlist_empty": "Klepnutím na srdíčko u produktu ho uložíte sem."
   },
   "blocks": {
     "load_video": "Načíst video: {{ description }}",

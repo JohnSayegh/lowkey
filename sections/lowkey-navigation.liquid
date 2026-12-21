@@ -1,0 +1,218 @@
+{% comment %}
+  Section contract.
+  Homepage navigation with theme search, accounts and cart actions.
+  @example
+  <!-- The homepage layout loads this section in the header group position. -->
+{% endcomment %}
+
+{% render 'lowkey-styles' %}
+
+{% assign nav = section.settings %}
+<script type="module" src="{{ 'lowkey-home.js' | asset_url }}"></script>
+<lowkey-home class="lk lk-nav" id="lowkey-home">
+  {% capture menu %}
+    {% if nav.menu != blank %}
+      {% for link in nav.menu.links %}
+        {% if link.links != blank %}
+          <details>
+            <summary>{{ link.title | escape }} {% render 'lowkey-icon', name: 'chevron' %}</summary>
+            <div>
+              <a href="{{ link.url | escape }}">{{ link.title | escape }}</a>
+              {% for child in link.links %}
+                <a href="{{ child.url | escape }}">{{ child.title | escape }}</a>
+              {% endfor %}
+            </div>
+          </details>
+        {% else %}
+          <a href="{{ link.url | escape }}">{{ link.title | escape }}</a>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <details>
+        <summary>{{ nav.shop_label | escape }} {% render 'lowkey-icon', name: 'chevron' %}</summary>
+        <div>
+          <a href="#gloss-bar">{{ nav.glosses | escape }}</a>
+          <a href="#merch">{{ nav.merch | escape }}</a>
+          <a href="#gloss-bar" data-lk-finder>{{ nav.find | escape }}</a>
+        </div>
+      </details>
+      <a href="#merch">{{ nav.merch | escape }}</a>
+      <a href="#about">{{ nav.story | escape }}</a>
+    {% endif %}
+  {% endcapture %}
+  <nav class="lk-nav__wide lk-label" aria-label="{{ 'accessibility.header_navigation_label' | t | escape }}">
+    {{ menu }}
+  </nav>
+  <div class="lk-nav__mobile">
+    <details class="lk-nav__drawer">
+      <summary aria-label="{{ 'accessibility.menu' | t | escape }}">{% render 'lowkey-icon', name: 'menu' %}</summary>
+      <nav class="lk-label" aria-label="{{ 'accessibility.header_navigation_label' | t | escape }}">
+        {% if nav.menu != blank %}
+          {{ menu }}
+        {% else %}
+          <a href="#gloss-bar">{{ nav.glosses | escape }}</a>
+          <a href="#merch">{{ nav.merch | escape }}</a>
+          <a href="#about">{{ nav.story | escape }}</a>
+          <a href="#gloss-bar" data-lk-finder>{{ nav.find | escape }}</a>
+        {% endif %}
+      </nav>
+    </details>
+    {% render 'search', style: 'modal', display_style: 'icon' %}
+  </div>
+  <a href="{{ routes.root_url }}" class="lk-nav__logo" aria-label="{{ 'accessibility.home_logo_alt' | t: store_name: shop.name | escape }}">
+    {% assign logo = nav.logo | default: settings.logo %}
+    {% if logo != blank %}
+      {{ logo | image_url: width: 560 | image_tag: widths: '160,320,480,560', loading: 'eager', sizes: '160px', alt: shop.name }}
+    {% else %}
+      <img src="{{ 'lowkey-wordmark.svg' | asset_url }}" width="158" height="52" alt="{{ shop.name | escape }}">
+    {% endif %}
+  </a>
+  <div class="lk-nav__actions">
+    {% render 'search', style: 'modal', display_style: 'icon' %}
+    <button class="lk-plain lk-nav__saved" type="button" ref="saved" aria-haspopup="dialog" aria-label="{{ 'lowkey.wishlist' | t | escape }}" on:click="/showWishlist" hidden>
+      {% render 'lowkey-icon', name: 'heart' %}
+    </button>
+    {% render 'header-actions', display_style: 'icon', section: section %}
+  </div>
+  <dialog class="lk-modal lk-wishlist" ref="wishlist" aria-labelledby="WishlistTitle-{{ section.id }}">
+    <button class="lk-plain lk-close" type="button" on:click="/closeWishlist" aria-label="{{ 'accessibility.close_dialog' | t | escape }}">
+      {% render 'lowkey-icon', name: 'close' %}
+    </button>
+    <h2 id="WishlistTitle-{{ section.id }}" class="lk-title" tabindex="-1">{{ 'lowkey.wishlist' | t }}</h2>
+    <div ref="items" class="lk-saved-items" aria-live="polite"></div>
+    <div ref="empty">
+      <img width="308" height="700" src="{{ 'lowkey-gigi-happyinlove.webp' | asset_url }}" alt="" loading="lazy">
+      <p>{{ 'lowkey.wishlist_empty' | t }}</p>
+      <a class="button lk-button" href="#gloss-bar" on:click="/closeWishlist">{{ nav.glosses | escape }}</a>
+    </div>
+  </dialog>
+  <noscript>
+    <style>.lk-nav :is(.search-action,header-actions){display:none}</style>
+    <div class="lk-fallback">
+      <a href="{{ routes.search_url }}">{{ 'content.search' | t }}</a>
+      <a href="{{ routes.cart_url }}">{{ 'accessibility.cart' | t }} ({{ cart.item_count }})</a>
+    </div>
+  </noscript>
+</lowkey-home>
+
+{% stylesheet %}
+  #header-group:has(.lk-nav) { position: sticky; top: 0; z-index: var(--layer-menu-drawer, 10); }
+  .lk.lk-nav {
+    min-height: clamp(4.75rem,6.1vw,6.2rem);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-inline: var(--lk-gutter);
+    color: var(--lk-red);
+    border-block-end: 1px solid var(--lk-line);
+  }
+  .lk-nav__wide, .lk-nav__actions, .lk-nav summary, .lk-nav__mobile { display: flex; align-items: center; }
+  .lk-nav__wide { gap: clamp(1.4rem,2.4vw,3.5rem); }
+  .lk-nav .lk-label { font-size: clamp(.875rem,1.035vw,1.06rem); letter-spacing: .025em; }
+  .lk-nav :is(summary, .lk-label a) { color: var(--lk-red); cursor: pointer; white-space: nowrap; }
+  .lk-nav summary { gap: .4rem; list-style: none; min-height: 44px; }
+  .lk-nav .lk-label summary svg { width: .85rem; height: .85rem; }
+  .lk-nav .lk-label details[open] > summary svg { transform: rotate(180deg); }
+  .lk-nav .lk-label a:hover, .lk-nav summary:hover { text-decoration: underline; text-underline-offset: .35rem; }
+  .lk-nav__wide details { position: relative; }
+  .lk-nav__wide details div, .lk-nav__drawer > nav {
+    position: absolute;
+    background: var(--lk-paper);
+    inset-inline-start: -1.5rem;
+    top: calc(100% + .8rem);
+    padding: .65rem 1.5rem 1rem;
+    min-width: 14rem;
+    border: 1px solid var(--lk-line);
+    max-height: 74dvh;
+    overflow: auto;
+  }
+  .lk-nav__wide details a, .lk-nav__drawer a { display: block; padding-block: .8rem; }
+  .lk-nav__wide details a+a, .lk-nav__drawer a+a { border-top: 1px solid var(--lk-line); }
+  .lk-nav__mobile { display: none; }
+  .lk-nav__logo { width: clamp(8.5rem,11vw,11rem); padding-block: .55rem .28rem; }
+  .lk-nav__logo img { width: 100%; height: auto; max-height: 4rem; object-fit: contain; }
+  .lk-nav__actions { justify-content: flex-end; }
+  .lk-nav .header-actions__action, .lk-nav .lk-nav__saved {
+    --color-account-icon: var(--lk-red);
+    display: grid;
+    place-items: center;
+    color: var(--lk-red);
+    width: clamp(44px,3.75vw,66px);
+    height: 44px;
+    background: transparent;
+  }
+  .lk-nav :is(.header-actions__action,.lk-nav__saved):hover { color: var(--lk-hover); }
+  .lk-nav .header-actions__action .svg-wrapper, .lk-nav .svg-wrapper > svg { width: 25px; height: 25px; }
+  .lk-nav__saved[aria-expanded='true'] svg, .lk-nav__saved.has-saved svg { fill: var(--lk-red); }
+  .lk-nav cart-icon { --cart-bubble-background: var(--lk-red); --cart-bubble-text: white; }
+  .lk-nav .lk-wishlist { padding: 3.2rem 2rem 2rem; }
+  .lk-wishlist .lk-title { font-size: 3rem; margin-block-end: 1.5rem; }
+  .lk-wishlist img { width: auto; height: 8rem; margin: 1rem auto 1.4rem; }
+  .lk-wishlist .lk-button { margin-top: 1.3rem; }
+  .lk-saved-items article { display: flex; align-items: center; gap: .8rem; padding: 1rem 0; border-top: 1px solid var(--lk-line); }
+  .lk-saved-items article > a { display: flex; align-items: center; gap: 1rem; text-align: start; flex: 1; }
+  .lk-saved-items article > a > :first-child { width: 25%; flex: none; }
+  .lk-saved-items .lk-card__name { flex-direction: column; margin: 0; }
+  .lk-saved-items .lk-plain { min-width: 44px; min-height: 44px; color: var(--lk-red); }
+  .lk-saved-items .lk-plain svg { fill: currentColor; }
+  @media (max-width: 850px) {
+    .lk-nav { min-height: 4.25rem; }
+    .lk-nav__mobile { display: flex; }
+    .lk-nav__drawer > nav { top: 100%; inset-inline: 0; }
+    .lk-nav__mobile > details > summary { min-width: 33px; }
+    .lk-nav__wide, .lk-nav__actions > .search-action { display: none; }
+    .lk-nav__logo { width: min(29vw,7.2rem); }
+    .lk-nav__actions { margin-inline-end: -10px; }
+    .lk-nav .header-actions__action,.lk-nav .lk-nav__saved { width: min(11vw,44px); }
+    .lk-nav:has(shopify-account) .lk-nav__logo { width: min(25vw,7rem); }
+    .lk-nav:has(shopify-account) .header-actions__action, .lk-nav:has(shopify-account) .lk-nav__saved { width: min(10.5vw,44px); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lowkey.names.nav",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:settings.logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:settings.menu"
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "t:lowkey.settings.menu_shop",
+      "default": "Shop"
+    },
+    {
+      "type": "text",
+      "id": "glosses",
+      "label": "t:lowkey.settings.glosses",
+      "default": "Lip glosses"
+    },
+    {
+      "type": "text",
+      "id": "merch",
+      "label": "t:lowkey.settings.menu_merch",
+      "default": "Merch"
+    },
+    {
+      "type": "text",
+      "id": "story",
+      "label": "t:lowkey.settings.menu_story",
+      "default": "Our story"
+    },
+    {
+      "type": "text",
+      "id": "find",
+      "label": "t:lowkey.settings.find",
+      "default": "Find my shade"
+    }
+  ]
+}
+{% endschema %}

@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "Tạm dừng bước đi của Gigi",
-    "resume_walk": "Tiếp tục bước đi của Gigi"
+    "resume_walk": "Tiếp tục bước đi của Gigi",
+    "wishlist": "Yêu thích",
+    "wishlist_empty": "Nhấn vào trái tim trên sản phẩm để lưu tại đây."
   },
   "blocks": {
     "load_video": "Tải video: {{ description }}",

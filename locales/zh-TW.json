@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "暫停吉吉的步伐",
-    "resume_walk": "讓吉吉繼續行走"
+    "resume_walk": "讓吉吉繼續行走",
+    "wishlist": "願望清單",
+    "wishlist_empty": "輕觸商品上的愛心即可將其儲存在這裡。"
   },
   "blocks": {
     "load_video": "載入影片：{{ description }}",

@@ -10,7 +10,9 @@
 {
   "lowkey": {
     "pause_walk": "Întrerupe plimbarea lui Gigi",
-    "resume_walk": "Reia plimbarea lui Gigi"
+    "resume_walk": "Reia plimbarea lui Gigi",
+    "wishlist": "Favorite",
+    "wishlist_empty": "Apasă pe inima unui produs pentru a-l salva aici."
   },
   "blocks": {
     "load_video": "Încarcă clipul video: {{ description }}",
