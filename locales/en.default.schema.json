@@ -1266,6 +1266,7 @@
       "text": "Text",
       "text_color": "Text color",
       "link": "Link",
+      "walking": "Show one walking Gigi",
       "repeat_count": "Repeat count",
       "image_height": "Illustration height",
       "lifestyle_image": "Lifestyle image",

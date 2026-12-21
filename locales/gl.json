@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Pausar o paseo de Gigi",
+    "resume_walk": "Retomar o paseo de Gigi"
+  },
   "accessibility": {
     "account": "Conta",
     "active_filters": "Filtros activos:",

@@ -1168,6 +1168,7 @@
       "text": "Text",
       "text_color": "Text color",
       "link": "Link",
+      "walking": "仅显示一个行走的吉吉",
       "repeat_count": "Repeat count",
       "image_height": "Illustration height",
       "lifestyle_image": "Lifestyle image",

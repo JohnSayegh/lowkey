@@ -290,11 +290,12 @@
     "lowkey_gigi_band": {
       "type": "lowkey-gigi-band",
       "settings": {
+        "walking": true,
         "repeat_count": 3,
-        "image_height": 210,
-        "background_color": "#EBC8C5",
-        "padding-block-start": 56,
-        "padding-block-end": 56
+        "image_height": 250,
+        "background_color": "#ECC8C5",
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     }
   },

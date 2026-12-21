@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Sett Gigis gåtur på pause",
+    "resume_walk": "Fortsett Gigis gåtur"
+  },
   "blocks": {
     "load_video": "Last inn video: {{ description }}",
     "sold_out": "Utsolgt",

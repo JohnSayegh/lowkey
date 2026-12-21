@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Întrerupe plimbarea lui Gigi",
+    "resume_walk": "Reia plimbarea lui Gigi"
+  },
   "blocks": {
     "load_video": "Încarcă clipul video: {{ description }}",
     "sold_out": "Stoc epuizat",

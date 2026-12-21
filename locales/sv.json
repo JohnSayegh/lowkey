@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Pausa Gigis promenad",
+    "resume_walk": "Fortsätt Gigis promenad"
+  },
   "blocks": {
     "load_video": "Ladda video: {{ description }}",
     "sold_out": "Slutsåld",

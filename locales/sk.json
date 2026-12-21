@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Pozastaviť chôdzu Gigi",
+    "resume_walk": "Pokračovať v chôdzi Gigi"
+  },
   "blocks": {
     "load_video": "Načítať video: {{ description }}",
     "sold_out": "Vypredané",

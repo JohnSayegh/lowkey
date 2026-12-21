@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Peata Gigi jalutuskäik",
+    "resume_walk": "Jätka Gigi jalutuskäiku"
+  },
   "accessibility": {
     "account": "Konto",
     "active_filters": "Aktiivsed filtrid:",

@@ -1168,6 +1168,7 @@
       "text": "Text",
       "text_color": "Text color",
       "link": "Link",
+      "walking": "걷는 지지 한 명 표시",
       "repeat_count": "Repeat count",
       "image_height": "Illustration height",
       "lifestyle_image": "Lifestyle image",

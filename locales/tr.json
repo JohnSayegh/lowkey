@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Gigi’nin yürüyüşünü duraklat",
+    "resume_walk": "Gigi’nin yürüyüşünü sürdür"
+  },
   "blocks": {
     "load_video": "Videoyu yükle: {{ description }}",
     "sold_out": "Tükendi",

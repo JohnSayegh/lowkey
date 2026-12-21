@@ -1,36 +1,130 @@
 {% comment %}
   Section contract.
-  A tinted band that repeats one line-art illustration (Gigi walking) across the page.
-  The illustration is multiplied onto the band colour so its white ground disappears.
+  One animated Gigi or the original row of merchant-selected illustrations.
   @example
-  <!-- Gigi walking band above the footer on the home page -->
+  <!-- Place above the homepage footer with the walking option enabled. -->
 {% endcomment %}
 
 {% liquid
   assign repeat_count = section.settings.repeat_count
+  assign brightness = section.settings.background_color | color_brightness
+  render 'contrast-override', background_color: section.settings.background_color, section_id: section.id, preset: 'ui'
 %}
 
 <div
-  class="section lowkey-gigi-band spacing-style"
-  style="{% render 'spacing-style', settings: section.settings %}; --lowkey-band-bg: {{ section.settings.background_color }}; --lowkey-gigi-height: {{ section.settings.image_height }}px;"
+  class="lowkey-gigi-band spacing-style color-custom-{{ section.id }}{% unless section.settings.walking %} lowkey-gigi-band--row{% endunless %}"
+  style="{% render 'spacing-style', settings: section.settings %} --lowkey-gigi-height: {{ section.settings.image_height }}px;"
 >
-  {%- for i in (1..repeat_count) -%}
-    {%- if section.settings.image != blank -%}
-      {{ section.settings.image | image_url: width: 900 | image_tag: widths: '450, 900', sizes: '33vw', loading: 'lazy', alt: '', class: 'lowkey-gigi-band__image' }}
-    {%- else -%}
-      <img src="{{ 'lowkey-gigi-walk-row.webp' | asset_url }}" alt="" width="1400" height="896" loading="lazy" class="lowkey-gigi-band__image">
-    {%- endif -%}
-  {%- endfor -%}
+  {% if section.settings.walking %}
+    <script src="{{ 'lowkey-gigi-walk.js' | asset_url }}" type="module" fetchpriority="low"></script>
+    <lowkey-gigi-walk
+      class="lowkey-walk{% if brightness < 125 %} lowkey-walk--light{% endif %}"
+      data-art="{{ 'lowkey-gigi-stride.webp' | asset_url }}"
+    >
+      <img
+        src="{{ 'lowkey-gigi-front.webp' | asset_url }}"
+        ref="still"
+        width="308"
+        height="700"
+        alt=""
+        loading="lazy"
+      >
+      <canvas ref="stage" width="720" height="1100" aria-hidden="true" hidden></canvas>
+      <button
+        type="button"
+        class="button-unstyled lowkey-walk__toggle"
+        ref="toggle"
+        on:click="/toggleWalk"
+        aria-label="{{ 'lowkey.pause_walk' | t | escape }}"
+        data-pause="{{ 'lowkey.pause_walk' | t | escape }}"
+        data-play="{{ 'lowkey.resume_walk' | t | escape }}"
+        hidden
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" fill="none" aria-hidden="true">
+          <path d="M9 6v12m6-12v12"/>
+          <path d="M8 5 19 12 8 19Z"/>
+        </svg>
+      </button>
+    </lowkey-gigi-walk>
+  {% else %}
+    {%- for i in (1..repeat_count) -%}
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 900 | image_tag: widths: '450, 900', sizes: '33vw', loading: 'lazy', alt: '', class: 'lowkey-gigi-band__image' }}
+      {%- else -%}
+        <img src="{{ 'lowkey-gigi-walk-row.webp' | asset_url }}" alt="" width="1400" height="896" loading="lazy" class="lowkey-gigi-band__image">
+      {%- endif -%}
+    {%- endfor -%}
+  {% endif %}
 </div>
 
 {% stylesheet %}
-  .lowkey-gigi-band {
+  .lowkey-walk {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    height: min(calc(var(--lowkey-gigi-height) / 0.82), max(9.5rem, 19vw));
+    /* Keep the artwork on the same opaque backdrop when blending its white ground. */
+    background-color: var(--color-background);
+    isolation: isolate;
+  }
+
+  .lowkey-walk :is(img, canvas) {
+    position: absolute;
+    top: 9%;
+    left: 0;
+    width: auto;
+    height: 82%;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .lowkey-walk--light :is(img, canvas) {
+    filter: invert(1);
+    mix-blend-mode: screen;
+  }
+
+  .lowkey-walk img {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .lowkey-walk [hidden],
+  .lowkey-walk__toggle:not(.is-paused) path:last-child,
+  .lowkey-walk__toggle.is-paused path:first-child {
+    display: none;
+  }
+
+  .lowkey-walk__toggle {
+    position: absolute;
+    inset-block-start: 0.35rem;
+    inset-inline-end: 0.4rem;
+    inline-size: 44px;
+    block-size: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: opacity var(--animation-values);
+  }
+
+  .lowkey-walk__toggle,
+  .lowkey-walk__toggle:hover {
+    color: var(--color-foreground);
+    background: transparent;
+  }
+
+  @media (hover: hover) {
+    .lowkey-walk:not(:hover) .lowkey-walk__toggle:not(:focus-visible, .is-paused) {
+      opacity: 0;
+    }
+  }
+
+  .lowkey-gigi-band--row {
     display: flex;
     justify-content: space-around;
     gap: 12px;
     overflow: hidden;
     padding-inline: 24px;
-    background: var(--lowkey-band-bg);
   }
 
   .lowkey-gigi-band__image {
@@ -62,13 +156,21 @@
   },
   "settings": [
     {
+      "type": "checkbox",
+      "id": "walking",
+      "label": "t:lowkey.settings.walking",
+      "default": true
+    },
+    {
       "type": "image_picker",
       "id": "image",
+      "visible_if": "{{ section.settings.walking == false }}",
       "label": "t:lowkey.settings.character_image"
     },
     {
       "type": "range",
       "id": "repeat_count",
+      "visible_if": "{{ section.settings.walking == false }}",
       "label": "t:lowkey.settings.repeat_count",
       "min": 1,
       "max": 5,

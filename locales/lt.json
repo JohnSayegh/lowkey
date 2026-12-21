@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Pristabdyti Gigi pasivaikščiojimą",
+    "resume_walk": "Tęsti Gigi pasivaikščiojimą"
+  },
   "blocks": {
     "load_video": "Įkelti vaizdo įrašą „{{ description }}“",
     "sold_out": "Išparduota",
