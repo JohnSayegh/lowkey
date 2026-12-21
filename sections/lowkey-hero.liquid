@@ -2,9 +2,14 @@
   Section contract.
   Lowkey home hero: a three-column composition with a lifestyle image, a centre panel
   (logo, Gigi illustration and tagline) and a framed second image. Stacks on mobile.
+  The optional homepage layout uses the campaign photography and typography.
   @example
   <!-- Add "Lowkey hero" to the home page and pick the two images in the editor -->
 {% endcomment %}
+
+{% if section.settings.campaign %}
+  {% render 'lowkey-campaign', section: section %}
+{% else %}
 
 {% liquid
   assign accent = section.settings.accent_color
@@ -63,6 +68,7 @@
     {%- endif -%}
   </div>
 </div>
+{% endif %}
 
 {% stylesheet %}
   .lowkey-hero {
@@ -158,6 +164,41 @@
   },
   "settings": [
     {
+      "type": "checkbox",
+      "id": "campaign",
+      "label": "t:lowkey.settings.campaign",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "t:lowkey.settings.heading",
+      "default": "Beauty on"
+    },
+    {
+      "type": "text",
+      "id": "emphasis",
+      "label": "t:lowkey.settings.emphasis",
+      "default": "the Rocks"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:lowkey.settings.button_label",
+      "default": "Shop the glosses"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:lowkey.settings.link"
+    },
+    {
+      "type": "text",
+      "id": "menu",
+      "label": "t:lowkey.settings.ribbon",
+      "default": "Espresso Martini, Cosmo, On Ice, Neat"
+    },
+    {
       "type": "image_picker",
       "id": "image_left",
       "label": "t:lowkey.settings.image_left"
@@ -183,6 +224,13 @@
       "type": "image_picker",
       "id": "image_right",
       "label": "t:lowkey.settings.image_right"
+    },
+    {
+      "type": "text",
+      "id": "photo_alt",
+      "label": "t:settings.video_alt_text",
+      "default": "Two Lowkey glosses nestled in an ice-filled coupe with red cherries",
+      "visible_if": "{{ section.settings.campaign and section.settings.image_right == blank }}"
     },
     {
       "type": "color",

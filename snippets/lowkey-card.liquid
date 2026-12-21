@@ -1,0 +1,207 @@
+{% doc %}
+  A Lowkey campaign tile. Only a resolved Shopify product can show a price or submit a cart form.
+  @param {object} block - Campaign image, fallback title and recommendation
+  @param {section} section - The product shelf
+  @param {product} [item] - Product selected by the merchant or matched in the collection
+  @example
+  {% render 'lowkey-card', block: block, section: section, item: block.settings.product %}
+{% enddoc %}
+
+{% render 'lowkey-styles' %}
+
+{% liquid
+  assign card = block.settings
+  assign title = item.title | default: card.fallback_title
+  assign variant = item.selected_or_first_available_variant
+  assign key = section.id | append: '-' | append: block.id
+  assign form_id = 'LowkeyBuy-' | append: key
+  assign favorite_id = item.id | default: key
+  assign product_image = card.image
+  if card.art == 'auto'
+    assign product_image = product_image | default: item.featured_image
+  endif
+  case card.art
+    when 'pink_tee'
+      assign asset = 'lowkey-tee-pink.webp'
+    when 'red_tee'
+      assign asset = 'lowkey-tee-red.webp'
+    when 'pouch'
+      assign asset = 'lowkey-gloss-pouch.webp'
+    when 'jigger'
+      assign asset = 'lowkey-gigi-jigger.webp'
+  endcase
+%}
+{% if title != blank %}
+  <article
+    id="LowkeyCard-{{ key }}"
+    class="lk-card"
+    data-lk-card="{{ favorite_id | escape }}"
+    data-shade="{{ card.art | escape }}"
+    data-pairing="{{ card.pairing | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    {% capture content %}
+      <div class="lk-media lk-media--{{ card.art }}">
+        {% if product_image != blank %}
+          {{ product_image | image_url: width: 1200 | image_tag: widths: '240,360,540,720,900,1200', sizes: '(max-width: 760px) 44vw, 22vw', loading: 'lazy', alt: '' }}
+        {% elsif asset != blank %}
+          <img class="lk-merch" src="{{ asset | asset_url }}" width="925" height="925" loading="lazy" alt="">
+        {% elsif card.art != 'auto' %}
+          <span class="lk-bottle"></span>
+          <span class="lk-scene"></span>
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag }}
+        {% endif %}
+      </div>
+      <div class="lk-card__name">
+        <strong>{{ title | escape }}</strong>
+        {% if item != blank %}
+          <div class="lk-card__price">{% render 'price', product_resource: item, show_sale_price_first: true, show_unit_price: true %}</div>
+        {% endif %}
+      </div>
+    {% endcapture %}
+    {% if item != blank %}
+      <a class="lk-card__main" href="{{ item.url | escape }}">{{ content }}</a>
+    {% else %}
+      <div class="lk-card__main">{{ content }}</div>
+    {% endif %}
+    <button type="button" class="lk-plain lk-heart" aria-pressed="false" aria-label="{{ 'lowkey.wishlist' | t | escape }} · {{ title | escape }}"
+      data-lk-heart on:click="#lowkey-home/toggleFavorite" hidden>
+      {% render 'lowkey-icon', name: 'heart' %}
+    </button>
+    {% if item == blank %}
+      <span class="lk-card__state lk-label">{{ section.settings.coming | escape }}</span>
+    {% elsif item.available == false %}
+      <span class="lk-card__state lk-label">{{ 'blocks.sold_out' | t }}</span>
+    {% elsif item.variants_count != 1 or item.requires_selling_plan or item.selling_plan_groups.size > 0 or item.gift_card? or variant.quantity_rule.min > 1 or variant.quantity_rule.increment > 1 %}
+      <a class="button lk-button lk-card__action" href="{{ item.url | escape }}">{{ 'actions.choose' | t }}</a>
+    {% else %}
+      <product-form-component
+        data-section-id="{{ section.id }}"
+        data-product-id="{{ item.id }}"
+        data-product-url="{{ item.url | escape }}"
+        data-quantity-default="1"
+        on:submit="/handleSubmit"
+      >
+        <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" ref="liveRegion"></div>
+        {% form 'product', item, id: form_id, data-type: 'add-to-cart-form' %}
+          <input type="hidden" name="id" ref="variantId" value="{{ variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <span class="hidden lk-form-error" ref="addToCartTextError">
+            <span class="svg-wrapper">{{ 'icon-error.svg' | inline_asset_content }}</span>
+          </span>
+          {% assign label = section.settings.add | escape %}
+          {% render 'add-to-cart-button',
+            product: item,
+            can_add_to_cart: variant.available,
+            add_to_cart_text: label,
+            show_icon: false,
+            class: 'add-to-cart-button lk-button lk-card__action'
+          %}
+        {% endform %}
+      </product-form-component>
+    {% endif %}
+  </article>
+{% endif %}
+
+{% stylesheet %}
+  .lk-card {
+    min-width: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    scroll-margin-block-start: 6rem;
+  }
+  .lk-card__main { display: block; width: 100%; flex: 1; }
+  .lk-media {
+    background: var(--lk-swatch,#f7efef);
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    width: 100%;
+    border-radius: .3rem;
+    isolation: isolate;
+  }
+  .lk-media img, .lk-media > svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+  }
+  .lk-media .lk-merch { padding: 8%; mix-blend-mode: multiply; object-fit: contain; }
+  .lk-media--espresso { --lk-position: 0 0; --lk-side: right; --lk-swatch: #f3e1de; }
+  .lk-media--cosmo { --lk-position: 100% 0; --lk-side: left; --lk-swatch: #f8dce1; }
+  .lk-media--ice { --lk-position: 0 100%; --lk-side: right; --lk-swatch: #eae9ed; }
+  .lk-media--neat { --lk-position: 100% 100%; --lk-side: left; --lk-swatch: #f9e8e7; }
+  .lk-scene, .lk-bottle {
+    display: block;
+    position: absolute;
+    transition: opacity .45s ease, transform .65s ease;
+  }
+  .lk-scene { inset: 0; background: var(--lk-campaign) var(--lk-position) / 200.6% no-repeat; }
+  .lk-bottle {
+    height: 77%;
+    aspect-ratio: 338 / 1106;
+    background: var(--lk-bottles) var(--lk-side) center / auto 100% no-repeat;
+    filter: drop-shadow(6px 10px 4px #77333829);
+  }
+  .lk-bottle::before {
+    content: '';
+    position: absolute;
+    top: 73.6%;
+    left: 50%;
+    width: 74%;
+    aspect-ratio: 790 / 260;
+    background: center / contain no-repeat var(--lk-logo);
+    filter: brightness(0) invert(1);
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .lk-card__main:hover .lk-scene { opacity: 0; transform: scale(1.03); }
+    .lk-card__main:hover .lk-bottle { transform: scale(1.06); }
+    .lk-card__main:hover .lk-merch { transform: scale(1.08) rotate(-4deg); }
+  }
+  .lk-card .lk-heart {
+    position: absolute;
+    top: .85rem;
+    inset-inline-end: .85rem;
+    z-index: 1;
+    width: 2.65rem;
+    height: 2.65rem;
+    color: var(--lk-red);
+    background: #fff9f8ee;
+    border-radius: 50%;
+  }
+  .lk-heart svg { width: 1.25rem; height: 1.25rem; }
+  .lk-heart[aria-pressed='true'] svg { fill: currentColor; }
+  .lk-card__name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem; margin: 1.2rem 0 1.1rem; }
+  .lk-card__name strong { font-weight: 500; font-size: clamp(1.1rem,1.52vw,2.125rem); letter-spacing: -.042em; line-height: 1.2; }
+  .lk-card__price { font-size: 1rem; letter-spacing: -.025em; }
+  .lk-card .lk-card__action, .lk-card__state {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: .82rem 1.2rem;
+    min-height: 3rem;
+    text-align: center;
+    background: transparent;
+    color: var(--lk-red);
+  }
+  .lk-card .lk-card__action:hover { background: var(--lk-red); border-color: var(--lk-red); color: white; }
+  .lk-card__state { opacity: .85; border-top: 1px solid var(--lk-line); }
+  .lk-form-error { font-size: .875rem; color: var(--lk-hover); }
+  @media (max-width: 1170px) {
+    .lk-card__name { flex-direction: column; gap: .34rem; }
+  }
+  @media (max-width: 760px) {
+    .lk-card .lk-heart { top: .45rem; inset-inline-end: .45rem; width: 2.2rem; height: 2.2rem; }
+    .lk-heart svg { width: 1.1rem; height: 1.1rem; }
+    .lk-card__name { margin: .85rem 0; gap: .27rem; }
+    .lk-card__name strong { font-size: clamp(1rem,4.4vw,1.3rem); }
+    .lk-card__price { font-size: .94rem; }
+    .lk-card .lk-card__action,.lk-card .lk-card__state { font-size: .8rem; padding: .75rem .5rem; min-height: 2.75rem; }
+  }
+{% endstylesheet %}

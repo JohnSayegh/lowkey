@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Keskeytä Gigin kävely",
+    "resume_walk": "Jatka Gigin kävelyä",
+    "wishlist": "Toivelista",
+    "wishlist_empty": "Tallenna tuote tähän napauttamalla sydäntä."
+  },
   "blocks": {
     "load_video": "Lataa video: {{ description }}",
     "sold_out": "Loppuunmyyty",

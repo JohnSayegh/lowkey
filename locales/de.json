@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Gigis Spaziergang anhalten",
+    "resume_walk": "Gigis Spaziergang fortsetzen",
+    "wishlist": "Wunschliste",
+    "wishlist_empty": "Tippe auf das Herz bei einem Produkt, um es hier zu speichern."
+  },
   "blocks": {
     "load_video": "Video laden: {{ description }}",
     "sold_out": "Ausverkauft",

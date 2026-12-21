@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Peata Gigi jalutuskäik",
+    "resume_walk": "Jätka Gigi jalutuskäiku",
+    "wishlist": "Soovinimekiri",
+    "wishlist_empty": "Toote siia salvestamiseks puuduta südant."
+  },
   "accessibility": {
     "account": "Konto",
     "active_filters": "Aktiivsed filtrid:",

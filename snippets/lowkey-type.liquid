@@ -1,0 +1,26 @@
+{% doc %}
+  Shared typography and controls for the Lowkey homepage.
+  @example
+  {% render 'lowkey-type' %}
+{% enddoc %}
+
+{{ 'lowkey-bodoni.ttf' | asset_url | preload_tag: as: 'font', type: 'font/ttf', crossorigin: 'anonymous' }}
+{{ 'lowkey-bodoni-italic.ttf' | asset_url | preload_tag: as: 'font', type: 'font/ttf', crossorigin: 'anonymous' }}
+{% style %}
+  .lk {
+    --lk-campaign: url("{{ 'lowkey-glosses.webp' | asset_url }}");
+    --lk-bottles: url("{{ 'lowkey-bottles.webp' | asset_url }}");
+    --lk-logo: url("{{ 'lowkey-wordmark.svg' | asset_url }}");
+  }
+  @font-face {
+    font-family: LowkeyDisplay;
+    font-display: swap;
+    src: url("{{ 'lowkey-bodoni.ttf' | asset_url }}") format("truetype");
+  }
+  @font-face {
+    font-family: LowkeyDisplay;
+    font-style: italic;
+    font-display: swap;
+    src: url("{{ 'lowkey-bodoni-italic.ttf' | asset_url }}") format("truetype");
+  }
+{% endstyle %}

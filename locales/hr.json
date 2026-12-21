@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Pauziraj šetnju Gigi",
+    "resume_walk": "Nastavi šetnju Gigi",
+    "wishlist": "Popis želja",
+    "wishlist_empty": "Dodirnite srce na proizvodu da biste ga ovdje spremili."
+  },
   "blocks": {
     "load_video": "Učitaj videozapis: {{ description }}",
     "sold_out": "Rasprodano",

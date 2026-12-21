@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Pozastaviť chôdzu Gigi",
+    "resume_walk": "Pokračovať v chôdzi Gigi",
+    "wishlist": "Obľúbené",
+    "wishlist_empty": "Ťuknutím na srdiečko pri produkte ho uložíte sem."
+  },
   "blocks": {
     "load_video": "Načítať video: {{ description }}",
     "sold_out": "Vypredané",

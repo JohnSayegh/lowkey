@@ -1,0 +1,61 @@
+{% doc %}
+  The homepage version of Lowkey story, with access to the shade finder.
+  @param {section} section - The story section
+  @example
+  {% render 'lowkey-intro', section: section %}
+{% enddoc %}
+
+{% render 'lowkey-styles' %}
+
+{% assign story = section.settings %}
+{% render 'contrast-override', background_color: story.panel_color, section_id: section.id %}
+<section id="about" class="lk lk-intro color-custom-{{ section.id }}" style="--lk-accent: {{ story.accent_color }};">
+  <div class="lk-intro__photo">
+    {% if story.photo != blank %}
+      {{ story.photo | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '360,540,760,960,1400,1800', sizes: '(max-width: 760px) 100vw, 50vw' }}
+    {% else %}
+      <img src="{{ 'lowkey-home-lips.webp' | asset_url }}" width="691" height="900" loading="lazy" alt="{{ story.photo_alt | escape }}">
+    {% endif %}
+  </div>
+  <div class="lk-intro__copy">
+    <div class="lk-intro__character">
+      {% if story.image != blank %}
+        {{ story.image | image_url: width: 360 | image_tag: loading: 'lazy', widths: '120, 240, 360', sizes: '100px', alt: '' }}
+      {% else %}
+        <img src="{{ 'lowkey-gigi-front.webp' | asset_url }}" width="308" height="700" loading="lazy" alt="">
+        <img src="{{ 'lowkey-gigi-excited.webp' | asset_url }}" width="308" height="700" loading="lazy" alt="">
+      {% endif %}
+    </div>
+    <h2 class="lk-title">{{ story.heading | escape }} <em>{{ story.emphasis | escape }}</em></h2>
+    {% if story.lead != blank %}<p>{{ story.lead | escape }}</p>{% endif %}
+    {{ story.body }}
+    {% if story.button_label != blank %}
+      <a href="{{ story.button_link | default: '#gloss-bar' | escape }}" class="lk-button button" {% if story.button_link == blank %}data-lk-finder{% endif %}>{{ story.button_label | escape }}</a>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .lk.lk-intro { display: grid; grid-template-columns: 1fr 1fr; background-color: var(--color-background); color: var(--color-foreground); }
+  .lk-intro__photo { position: relative; min-height: 43vw; overflow: hidden; }
+  .lk-intro__photo img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: 50% 60%; }
+  .lk-intro__copy { display: flex; align-items: center; flex-direction: column; text-align: center; justify-content: center; padding: clamp(3rem,5vw,8rem) 8%; }
+  .lk-intro__character { height: clamp(7.5rem,10.6vw,15rem); aspect-ratio: 308/700; position: relative; margin-bottom: 1.3rem; mix-blend-mode: multiply; }
+  .lk-intro__character img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .lk-intro__character img+img, .lk-intro__character:hover img:first-child:not(:only-child) { opacity: 0; }
+  .lk-intro__character:hover img+img { opacity: 1; }
+  .lk-intro__copy .lk-title { margin-bottom: 1.45rem; }
+  .lk-intro__copy p { font-size: clamp(1.05rem,1.35vw,1.55rem); max-width: 25em; line-height: 1.48; text-wrap: balance; }
+  .lk-intro__copy p+p { margin-top: .85em; }
+  .lk-intro__copy .button { margin-top: 2rem; }
+  @media (max-width: 950px) { .lk-intro__copy { padding: 3rem 7%; } .lk-intro__copy p { font-size: 1rem; } }
+  @media (max-width: 760px) {
+    .lk.lk-intro { grid-template-columns: 1fr; }
+    .lk-intro__photo { height: 76vw; }
+    .lk-intro__copy { padding: 2.7rem var(--lk-gutter) 3.5rem; }
+    .lk-intro__copy .lk-title { font-size: 3.6rem; margin-bottom: 1rem; }
+    .lk-intro__character { height: 6.95rem; margin-bottom: 1.15rem; }
+    .lk-intro__copy p { max-width: 21.5em; font-size: 1.035rem; }
+    .lk-intro__copy .button { margin-top: 1.6rem; min-height: 3.1rem; }
+  }
+{% endstylesheet %}

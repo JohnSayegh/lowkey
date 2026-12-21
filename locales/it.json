@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Metti in pausa la passeggiata di Gigi",
+    "resume_walk": "Riprendi la passeggiata di Gigi",
+    "wishlist": "Preferiti",
+    "wishlist_empty": "Tocca il cuore di un prodotto per salvarlo qui."
+  },
   "blocks": {
     "load_video": "Carica il video: {{ description }}",
     "sold_out": "Esaurito",
