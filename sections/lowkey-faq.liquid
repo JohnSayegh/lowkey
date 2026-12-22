@@ -2,7 +2,7 @@
   Section contract.
   Native FAQ disclosures on the FAQ page, or on the homepage until the page is available.
   @example
-  <!-- Set the questions and answers on the FAQ template in the theme editor. -->
+  <!-- Edit the FAQ page in Shopify Pages. Homepage blocks are a fallback until the page exists. -->
 {% endcomment %}
 
 {% liquid
@@ -18,15 +18,15 @@
     <div class="lk-help__intro">
       <{{ heading_tag }} id="FAQTitle-{{ section.id }}" class="lk-title">{{ section.settings.heading | escape }}</{{ heading_tag }}>
       {% if section.settings.lead != blank %}<p>{{ section.settings.lead | escape }}</p>{% endif %}
-      {% if request.page_type == 'page' and page.content != blank %}
-        <div class="lk-help__copy rte">{{ page.content }}</div>
-      {% endif %}
     </div>
     <div class="lk-faq__list">
+      {% if request.page_type == 'page' and page.content != blank %}
+        {{ page.content }}
+      {% endif %}
       {% for block in section.blocks %}
         {% if block.settings.heading != blank and block.settings.answer != blank %}
           <details {{ block.shopify_attributes }}>
-            <summary>{{ block.settings.heading | escape }}<span aria-hidden="true"></span></summary>
+            <summary>{{ block.settings.heading | escape }}</summary>
             <p>{{ block.settings.answer | escape | newline_to_br }}</p>
           </details>
         {% endif %}
@@ -53,20 +53,17 @@
   }
   .lk-faq__list summary::-webkit-details-marker { display: none; }
   .lk-faq__list summary:hover, .lk-faq__list details[open] summary { color: var(--lk-hover); }
-  .lk-faq__list summary span {
-    position: relative;
-    flex: 0 0 1rem;
-    width: 1rem;
-    height: 2px;
-    background: var(--lk-red);
-  }
-  .lk-faq__list details:not([open]) summary span::after {
+  .lk-faq__list summary::after {
     content: '';
-    position: absolute;
-    inset: 0;
-    background: inherit;
-    transform: rotate(90deg);
+    flex: 0 0 1rem;
+    height: 1rem;
+    color: var(--lk-red);
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
   }
+  .lk-faq__list details[open] summary::after { background-size: 100% 2px, 0 0; }
+  .lk-faq__list details a { color: var(--lk-hover); text-decoration: underline; text-underline-offset: .18em; }
   .lk-faq__list details p {
     padding-block-end: 1.5rem;
     padding-inline-end: 1.75rem;
