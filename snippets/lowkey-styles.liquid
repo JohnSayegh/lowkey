@@ -22,8 +22,9 @@
     overflow-wrap: anywhere;
   }
   .lk [hidden] { display: none !important; }
-  .lk a:not(.button) { color: inherit; text-decoration: none; }
-  .lk :is(h1,h2,h3,p) { margin: 0; text-transform: none; }
+  /* Keep defaults weaker than component rules regardless of Shopify's stylesheet order. */
+  .lk a:where(:not(.button)) { color: inherit; text-decoration: none; }
+  .lk :where(h1,h2,h3,p) { margin: 0; text-transform: none; }
   .lk button { font-style: normal; cursor: pointer; }
   .lk :is(button, a, input):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   :where(.lk) .lk-title {
@@ -96,7 +97,7 @@
   @media (max-width: 950px) { .lk { --lk-gutter: 3.6vw; } }
   @media (max-width: 760px) {
     .lk { --lk-gutter: 5vw; }
-    .lk .lk-title { font-size: clamp(2.25rem, 8vw, 3.15rem); }
+    :where(.lk) .lk-title { font-size: clamp(2.25rem, 8vw, 3.15rem); }
   }
   @media (prefers-reduced-motion: reduce) {
     .lk *, .lk *::before, .lk *::after { animation: none; transition-duration: 0s; }
