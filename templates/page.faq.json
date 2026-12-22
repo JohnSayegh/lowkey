@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "lowkey_faq": {
+      "type": "lowkey-faq",
+      "settings": {
+        "heading": "FAQ",
+        "lead": "A little help with the menu."
+      },
+      "blocks": {
+        "shade": {
+          "type": "question",
+          "settings": {
+            "heading": "Which gloss should I try first?",
+            "answer": "Start with the color you reach for most. For brown, try Espresso Martini or On Ice. For pink, try Cosmo or Neat."
+          }
+        },
+        "finder": {
+          "type": "question",
+          "settings": {
+            "heading": "How does Find my shade work?",
+            "answer": "Choose brown or pink, then tell Gigi your plans. She’ll pick an in-stock gloss from the Gloss Bar. You can see the product, add it to your bag or try again."
+          }
+        },
+        "merch": {
+          "type": "question",
+          "settings": {
+            "heading": "Where can I find the pouch and jigger?",
+            "answer": "Both are in Merch, alongside the red and pink Lowkey T-shirts. Open any item to see its current price and availability."
+          }
+        },
+        "sizing": {
+          "type": "question",
+          "settings": {
+            "heading": "How do I choose a T-shirt size?",
+            "answer": "Open the red or pink T-shirt in Merch to see the available sizes. Select your size before adding it to your bag."
+          }
+        },
+        "delivery": {
+          "type": "question",
+          "settings": {
+            "heading": "Where can I check delivery costs?",
+            "answer": "Enter your delivery address at checkout to see the available shipping options and costs before placing your order."
+          }
+        },
+        "order": {
+          "type": "question",
+          "settings": {
+            "heading": "How can I ask about an order?",
+            "answer": "Use Contact Us with the email you used at checkout. Include your order number and what you need help with so we can look it up."
+          }
+        }
+      },
+      "block_order": [
+        "shade",
+        "finder",
+        "merch",
+        "sizing",
+        "delivery",
+        "order"
+      ]
+    }
+  },
+  "order": [
+    "lowkey_faq"
+  ]
+}

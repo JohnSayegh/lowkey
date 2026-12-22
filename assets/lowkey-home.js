@@ -191,14 +191,40 @@ function closeBackdrop(event) {
     popup.close();
 }
 
+// Match only these Shopify product handles, regardless of card order or campaign artwork.
+const glosses = {
+  brown: { night: 'espresso-martini', day: 'on-ice' },
+  pink: { night: 'cosmo', day: 'neat' },
+};
+
 /**
  * @typedef {{popup: HTMLDialogElement, tone: HTMLElement, mood: HTMLElement, result: HTMLElement,
+ *   brown: HTMLButtonElement, pink: HTMLButtonElement, night: HTMLButtonElement, day: HTMLButtonElement,
+ *   firstStep: HTMLElement, secondStep: HTMLElement, back: HTMLButtonElement, restart: HTMLButtonElement,
  *   title: HTMLElement, photo: HTMLElement, pairing: HTMLElement, link: HTMLAnchorElement, buy: HTMLButtonElement}} FinderRefs
  * @extends Component<FinderRefs>
  */
 class LowkeyFinder extends Component {
-  requiredRefs = ['popup', 'tone', 'mood', 'result', 'title', 'photo', 'pairing', 'link', 'buy'];
-  #pink = false;
+  requiredRefs = [
+    'popup',
+    'tone',
+    'mood',
+    'brown',
+    'pink',
+    'night',
+    'day',
+    'back',
+    'restart',
+    'firstStep',
+    'secondStep',
+    'result',
+    'title',
+    'photo',
+    'pairing',
+    'link',
+    'buy',
+  ];
+  #family = glosses.brown;
   /** @type {HTMLButtonElement | null} */
   #action = null;
   /** @type {HTMLDialogElement | undefined} */
@@ -227,12 +253,28 @@ class LowkeyFinder extends Component {
   }
 
   get available() {
-    return ['espresso', 'cosmo', 'ice', 'neat'].every((art) => this.#card(art));
+    return Object.values(glosses).some((family) => Object.values(family).some((handle) => this.#card(handle)));
   }
 
-  /** @param {string} art */
-  #card(art) {
-    return this.closest('.lk-shelf')?.querySelector('[data-shade="' + art + '"]');
+  /** @param {string} handle */
+  #card(handle) {
+    return this.closest('.lk-shelf')?.querySelector('[data-shade="' + handle + '"]');
+  }
+
+  /**
+   * @param {HTMLButtonElement} button
+   * @param {string[]} handles
+   */
+  #option(button, handles) {
+    const cards = handles.map((handle) => this.#card(handle));
+    const names = cards.map((card) => card?.querySelector('strong')?.textContent?.trim()).filter(Boolean);
+    button.hidden = names.length === 0;
+    const label = button.querySelector('small');
+    if (label) label.textContent = names.join(' · ');
+    const thumbnail = button.querySelector('.lk-option__photo');
+    const image = cards[0]?.querySelector('.lk-media');
+    if (thumbnail && image) thumbnail.replaceChildren(image.cloneNode(true));
+    return names.length;
   }
 
   /** @param {HTMLElement} panel */
@@ -245,29 +287,54 @@ class LowkeyFinder extends Component {
   }
 
   start() {
-    this.#show(this.refs.tone);
+    const { brown, pink, firstStep, secondStep, back, restart, tone } = this.refs;
+    const browns = this.#option(brown, Object.values(glosses.brown));
+    const pinks = this.#option(pink, Object.values(glosses.pink));
+    const count = browns + pinks;
+    if (!count) return this.close();
+
+    // Skip questions with only one possible answer when stock changes.
+    firstStep.hidden = secondStep.hidden = count !== 4;
+    restart.hidden = count === 1;
+    back.hidden = !browns || !pinks;
+    if (!browns) return this.selectPink();
+    if (!pinks) return this.selectBrown();
+    this.#show(tone);
   }
+
+  /** @param {typeof glosses.brown} family */
+  #select(family) {
+    this.#family = family;
+    this.#option(this.refs.night, [family.night]);
+    this.#option(this.refs.day, [family.day]);
+    if (this.refs.night.hidden) return this.day();
+    if (this.refs.day.hidden) return this.evening();
+    this.#show(this.refs.mood);
+  }
+
   selectPink() {
-    this.#pink = true;
-    this.#show(this.refs.mood);
+    this.#select(glosses.pink);
   }
+
   selectBrown() {
-    this.#pink = false;
-    this.#show(this.refs.mood);
+    this.#select(glosses.brown);
   }
+
   evening() {
-    this.#match(this.#pink ? 'cosmo' : 'espresso');
+    this.#match(this.#family.night);
   }
+
   day() {
-    this.#match(this.#pink ? 'neat' : 'ice');
+    this.#match(this.#family.day);
   }
+
   close() {
     this.refs.popup.close();
   }
 
-  /** @param {string} art */
-  #match(art) {
-    const card = this.#card(art);
+  /** @param {string} handle */
+  #match(handle) {
+    const card = this.#card(handle);
     const image = card?.querySelector('.lk-media');
     if (!card || !image) return this.close();
     const { photo, title, pairing, buy, link, result } = this.refs;
@@ -275,7 +342,6 @@ class LowkeyFinder extends Component {
     title.textContent = card.querySelector('strong')?.textContent || '';
     pairing.textContent = card.getAttribute('data-pairing') || '';
     link.href = card.querySelector('a.lk-card__main')?.getAttribute('href') || '#' + card.id;
-    link.setAttribute('on:click', '/close');
     this.#action = card.querySelector('button.lk-card__action');
     buy.hidden = !this.#action || this.#action.disabled;
     const price = card.querySelector('.price bdi')?.textContent || '';

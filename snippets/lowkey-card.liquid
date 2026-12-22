@@ -17,7 +17,7 @@
   assign form_id = 'LowkeyBuy-' | append: key
   assign favorite_id = item.id | default: key
   assign product_image = card.image
-  if card.art == 'auto'
+  if card.art == 'auto' or section.settings.shade_finder == false
     assign product_image = product_image | default: item.featured_image
   endif
   case card.art
@@ -36,8 +36,10 @@
     id="LowkeyCard-{{ key }}"
     class="lk-card"
     data-lk-card="{{ favorite_id | escape }}"
-    data-shade="{{ card.art | escape }}"
-    data-pairing="{{ card.pairing | escape }}"
+    {% if section.settings.shade_finder and item.available and item.url != blank %}
+      data-shade="{{ item.handle | escape }}"
+      data-pairing="{{ card.pairing | escape }}"
+    {% endif %}
     {{ block.shopify_attributes }}
   >
     {% capture content %}
@@ -47,7 +49,11 @@
         {% elsif asset != blank %}
           <img class="lk-merch" src="{{ asset | asset_url }}" width="925" height="925" loading="lazy" alt="">
         {% elsif card.art != 'auto' %}
-          <span class="lk-bottle"></span>
+          {% if item.featured_image != blank %}
+            {{ item.featured_image | image_url: width: 1000 | image_tag: class: 'lk-gloss-photo', widths: '240,360,540,720,1000', sizes: '(max-width: 760px) 44vw, 22vw', loading: 'lazy', alt: '' }}
+          {% else %}
+            <span class="lk-bottle"></span>
+          {% endif %}
           <span class="lk-scene"></span>
         {% else %}
           {{ 'product-1' | placeholder_svg_tag }}
@@ -130,6 +136,7 @@
     object-fit: cover;
     transition: transform .5s ease;
   }
+  .lk-media .lk-gloss-photo { position: absolute; inset: 0; object-fit: contain; }
   .lk-media .lk-merch { padding: 8%; mix-blend-mode: multiply; object-fit: contain; }
   .lk-media--espresso { --lk-position: 0 0; --lk-side: right; --lk-swatch: #f3e1de; }
   .lk-media--cosmo { --lk-position: 100% 0; --lk-side: left; --lk-swatch: #f8dce1; }
@@ -160,7 +167,7 @@
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .lk-card__main:hover .lk-scene { opacity: 0; transform: scale(1.03); }
-    .lk-card__main:hover .lk-bottle { transform: scale(1.06); }
+    .lk-card__main:hover :is(.lk-bottle, .lk-gloss-photo) { transform: scale(1.06); }
     .lk-card__main:hover .lk-merch { transform: scale(1.08) rotate(-4deg); }
   }
   .lk-card .lk-heart {

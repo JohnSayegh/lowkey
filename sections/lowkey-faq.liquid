@@ -1,0 +1,100 @@
+{% comment %}
+  Section contract.
+  Native FAQ disclosures on the FAQ page, or on the homepage until the page is available.
+  @example
+  <!-- Set the questions and answers on the FAQ template in the theme editor. -->
+{% endcomment %}
+
+{% liquid
+  assign faq_page = pages['faq'] | default: pages['faqs']
+  assign heading_tag = 'h2'
+  if request.page_type == 'page'
+    assign heading_tag = 'h1'
+  endif
+%}
+{% if request.page_type == 'page' or faq_page.url == blank %}
+  {% render 'lowkey-help-styles' %}
+  <section id="faq" class="lk lk-help lk-faq" tabindex="-1" aria-labelledby="FAQTitle-{{ section.id }}">
+    <div class="lk-help__intro">
+      <{{ heading_tag }} id="FAQTitle-{{ section.id }}" class="lk-title">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+      {% if section.settings.lead != blank %}<p>{{ section.settings.lead | escape }}</p>{% endif %}
+      {% if request.page_type == 'page' and page.content != blank %}
+        <div class="lk-help__copy rte">{{ page.content }}</div>
+      {% endif %}
+    </div>
+    <div class="lk-faq__list">
+      {% for block in section.blocks %}
+        {% if block.settings.heading != blank and block.settings.answer != blank %}
+          <details {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.heading | escape }}<span aria-hidden="true"></span></summary>
+            <p>{{ block.settings.answer | escape | newline_to_br }}</p>
+          </details>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% stylesheet %}
+  .lk-faq__list details { border-block-end: 1px solid var(--lk-line); }
+  .lk-faq__list details:first-child { border-block-start: 1px solid var(--lk-line); }
+  .lk-faq__list summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    list-style: none;
+    cursor: pointer;
+    padding-block: 1.35rem;
+    letter-spacing: -.025em;
+    font-size: clamp(1.05rem, 1.4vw, 1.45rem);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .lk-faq__list summary::-webkit-details-marker { display: none; }
+  .lk-faq__list summary:hover, .lk-faq__list details[open] summary { color: var(--lk-hover); }
+  .lk-faq__list summary span {
+    position: relative;
+    flex: 0 0 1rem;
+    width: 1rem;
+    height: 2px;
+    background: var(--lk-red);
+  }
+  .lk-faq__list details:not([open]) summary span::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    transform: rotate(90deg);
+  }
+  .lk-faq__list details p {
+    padding-block-end: 1.5rem;
+    padding-inline-end: 1.75rem;
+    max-width: 66ch;
+    font: inherit;
+    line-height: 1.65;
+    color: var(--lk-ink);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.faq_section",
+  "enabled_on": { "templates": ["index", "page"] },
+  "limit": 1,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:lowkey.settings.heading", "default": "FAQ" },
+    { "type": "text", "id": "lead", "label": "t:lowkey.settings.lead" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "t:names.accordion_row",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "t:settings.heading" },
+        { "type": "textarea", "id": "answer", "label": "t:settings.text" }
+      ]
+    }
+  ]
+}
+{% endschema %}

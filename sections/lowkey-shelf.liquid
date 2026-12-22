@@ -1,7 +1,7 @@
 {% comment %}
   Section contract.
   The Gloss Bar and merch use the same four-up grid. Explicit product choices take
-  priority over an exact name match in the selected collection.
+  priority over a handle or name match in the selected collection.
   @example
   <!-- Select a product and artwork for each card. Enable the finder on the gloss shelf. -->
 {% endcomment %}
@@ -39,12 +39,23 @@
       {% liquid
         assign item = block.settings.product
         if item == blank and shelf.collection != blank and block.settings.fallback_title != blank
-          assign item = shelf.collection.products | where: 'title', block.settings.fallback_title | first
+          assign handle = block.settings.fallback_title | handleize
+          assign item = shelf.collection.products | where: 'handle', handle | first
+          if item == blank
+            assign item = shelf.collection.products | where: 'title', block.settings.fallback_title | first
+          endif
         endif
         render 'lowkey-card', block: block, section: section, item: item
       %}
     {% endfor %}
   </div>
+  {% if shelf.collection.url != blank %}
+    <div class="lk-shelf__more">
+      <a class="lk-underlined lk-label" href="{{ shelf.collection.url | escape }}">
+        {{ 'actions.view_all' | t }} {{ shelf.collection.title | escape }}
+      </a>
+    </div>
+  {% endif %}
   {% if shelf.shade_finder %}
     {% render 'lowkey-finder', section: section %}
   {% endif %}
@@ -57,6 +68,9 @@
   .lk-shelf__head .lk-shelf__find { color: var(--lk-red); min-height: 44px; flex: none; gap: .55rem; align-self: flex-end; }
   .lk-shelf__find svg { width: 1.45rem; height: 1.45rem; transition: transform .35s; }
   .lk-shelf__find:hover svg { transform: rotate(22deg) scale(1.1); }
+  .lk-shelf__more { text-align: center; margin-block: 1.5rem -.7rem; }
+  .lk-shelf__more a.lk-underlined { display: inline-flex; align-items: center; min-height: 44px; color: var(--lk-red); text-decoration: underline; }
+  .lk-shelf__more a.lk-underlined:hover { color: var(--lk-hover); }
   .lk-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 2.5rem clamp(.85rem,1.5vw,2.5rem); }
   @media (min-width: 761px) and (max-width: 1170px) {
     .lk-shelf__head .lk-title { font-size: 3.65rem; }
@@ -164,7 +178,7 @@
       "type": "text",
       "id": "night",
       "label": "t:lowkey.settings.night",
-      "default": "Out with friends",
+      "default": "Going out",
       "visible_if": "{{ section.settings.shade_finder }}"
     },
     {
@@ -274,10 +288,10 @@
       "category": "t:categories.products",
       "settings": { "heading": "Lowkey", "emphasis": "Merch" },
       "blocks": [
-        { "type": "feature", "settings": { "fallback_title": "Blush Tee", "art": "pink_tee" } },
-        { "type": "feature", "settings": { "fallback_title": "Cherry Tee", "art": "red_tee" } },
-        { "type": "feature", "settings": { "fallback_title": "Gigi Jigger", "art": "jigger" } },
-        { "type": "feature", "settings": { "fallback_title": "Gloss Pouch", "art": "pouch" } }
+        { "type": "feature", "settings": { "fallback_title": "Lowkey T-Shirt Pink", "art": "pink_tee" } },
+        { "type": "feature", "settings": { "fallback_title": "Lowkey T-Shirt Red", "art": "red_tee" } },
+        { "type": "feature", "settings": { "fallback_title": "Jigger", "art": "jigger" } },
+        { "type": "feature", "settings": { "fallback_title": "Pouch", "art": "pouch" } }
       ]
     }
   ]

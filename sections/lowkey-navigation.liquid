@@ -1,13 +1,23 @@
 {% comment %}
   Section contract.
-  Homepage navigation with theme search, accounts and cart actions.
+  Lowkey navigation with theme search, accounts and cart actions.
   @example
   <!-- The homepage layout loads this section in the header group position. -->
 {% endcomment %}
 
 {% render 'lowkey-styles' %}
 
-{% assign nav = section.settings %}
+{% liquid
+  assign nav = section.settings
+  assign gloss_url = collections['glosses'].url
+  assign merch_url = collections['merch'].url
+  if gloss_url == blank
+    assign gloss_url = routes.root_url | append: '#gloss-bar'
+  endif
+  if merch_url == blank
+    assign merch_url = routes.root_url | append: '#merch'
+  endif
+%}
 <script type="module" src="{{ 'lowkey-home.js' | asset_url }}"></script>
 <lowkey-home class="lk lk-nav" id="lowkey-home">
   {% capture menu %}
@@ -31,13 +41,14 @@
       <details>
         <summary>{{ nav.shop_label | escape }} {% render 'lowkey-icon', name: 'chevron' %}</summary>
         <div>
-          <a href="#gloss-bar">{{ nav.glosses | escape }}</a>
-          <a href="#merch">{{ nav.merch | escape }}</a>
-          <a href="#gloss-bar" data-lk-finder>{{ nav.find | escape }}</a>
+          <a href="{{ gloss_url | escape }}">{{ nav.glosses | escape }}</a>
+          <a href="{{ merch_url | escape }}">{{ nav.merch | escape }}</a>
+          <a href="{{ routes.root_url }}#gloss-bar" data-lk-finder>{{ nav.find | escape }}</a>
+          {% render 'lowkey-help-links', labels: nav %}
         </div>
       </details>
-      <a href="#merch">{{ nav.merch | escape }}</a>
-      <a href="#about">{{ nav.story | escape }}</a>
+      <a href="{{ merch_url | escape }}">{{ nav.merch | escape }}</a>
+      <a href="{{ routes.root_url }}#about">{{ nav.story | escape }}</a>
     {% endif %}
   {% endcapture %}
   <nav class="lk-nav__wide lk-label" aria-label="{{ 'accessibility.header_navigation_label' | t | escape }}">
@@ -50,10 +61,11 @@
         {% if nav.menu != blank %}
           {{ menu }}
         {% else %}
-          <a href="#gloss-bar">{{ nav.glosses | escape }}</a>
-          <a href="#merch">{{ nav.merch | escape }}</a>
-          <a href="#about">{{ nav.story | escape }}</a>
-          <a href="#gloss-bar" data-lk-finder>{{ nav.find | escape }}</a>
+          <a href="{{ gloss_url | escape }}">{{ nav.glosses | escape }}</a>
+          <a href="{{ merch_url | escape }}">{{ nav.merch | escape }}</a>
+          <a href="{{ routes.root_url }}#about">{{ nav.story | escape }}</a>
+          <a href="{{ routes.root_url }}#gloss-bar" data-lk-finder>{{ nav.find | escape }}</a>
+          {% render 'lowkey-help-links', labels: nav %}
         {% endif %}
       </nav>
     </details>
@@ -83,7 +95,7 @@
     <div ref="empty">
       <img width="308" height="700" src="{{ 'lowkey-gigi-happyinlove.webp' | asset_url }}" alt="" loading="lazy">
       <p>{{ 'lowkey.wishlist_empty' | t }}</p>
-      <a class="button lk-button" href="#gloss-bar" on:click="/closeWishlist">{{ nav.glosses | escape }}</a>
+      <a class="button lk-button" href="{{ gloss_url | escape }}" on:click="/closeWishlist">{{ nav.glosses | escape }}</a>
     </div>
   </dialog>
   <noscript>
@@ -206,6 +218,18 @@
       "id": "story",
       "label": "t:lowkey.settings.menu_story",
       "default": "Our story"
+    },
+    {
+      "type": "text",
+      "id": "faq",
+      "label": "t:names.faq_section",
+      "default": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "contact",
+      "label": "t:names.contact_form",
+      "default": "Contact Us"
     },
     {
       "type": "text",

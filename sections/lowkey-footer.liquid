@@ -1,13 +1,23 @@
 {% comment %}
   Section contract.
-  The Lowkey homepage footer uses Shopify's customer form for newsletter consent.
+  The Lowkey footer uses Shopify's customer form for newsletter consent.
   @example
-  <!-- Homepage only. Choose menus in the theme editor to override the campaign links. -->
+  <!-- Choose menus in the theme editor to override the campaign links. -->
 {% endcomment %}
 
 {% render 'lowkey-styles' %}
 
-{% assign foot = section.settings %}
+{% liquid
+  assign foot = section.settings
+  assign gloss_url = collections['glosses'].url
+  assign merch_url = collections['merch'].url
+  if gloss_url == blank
+    assign gloss_url = routes.root_url | append: '#gloss-bar'
+  endif
+  if merch_url == blank
+    assign merch_url = routes.root_url | append: '#merch'
+  endif
+%}
 {% render 'contrast-override', background_color: foot.background_color, text_color: foot.text_color, section_id: section.id %}
 <div class="lk lk-footer color-custom-{{ section.id }}">
   <div class="lk-footer__links">
@@ -18,8 +28,8 @@
           <a href="{{ link.url | escape }}">{{ link.title | escape }}</a>
         {% endfor %}
       {% else %}
-        <a href="#gloss-bar">{{ foot.glosses | escape }}</a>
-        <a href="#merch">{{ foot.merch | escape }}</a>
+        <a href="{{ gloss_url | escape }}">{{ foot.glosses | escape }}</a>
+        <a href="{{ merch_url | escape }}">{{ foot.merch | escape }}</a>
       {% endif %}
       <button type="button" class="lk-plain" on:click="#lowkey-home/showWishlist" data-wishlist-trigger hidden>
         {{ 'lowkey.wishlist' | t }}
@@ -32,8 +42,9 @@
           <a href="{{ link.url | escape }}">{{ link.title | escape }}</a>
         {% endfor %}
       {% else %}
-        <a href="#about">{{ foot.story | escape }}</a>
-        <a href="#gloss-bar" data-lk-finder>{{ foot.find | escape }}</a>
+        <a href="{{ routes.root_url }}#about">{{ foot.story | escape }}</a>
+        <a href="{{ routes.root_url }}#gloss-bar" data-lk-finder>{{ foot.find | escape }}</a>
+        {% render 'lowkey-help-links', labels: foot %}
         <a href="{{ routes.search_url }}">{{ 'content.search' | t }}</a>
       {% endif %}
     </nav>
@@ -145,6 +156,18 @@
       "id": "story",
       "label": "t:lowkey.settings.menu_story",
       "default": "Meet Gigi"
+    },
+    {
+      "type": "text",
+      "id": "faq",
+      "label": "t:names.faq_section",
+      "default": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "contact",
+      "label": "t:names.contact_form",
+      "default": "Contact Us"
     },
     {
       "type": "text",

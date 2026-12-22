@@ -19,7 +19,17 @@
 
     {%- render 'meta-tags' -%}
     {%- render 'stylesheets' -%}
-    {% if request.page_type == 'index' %}
+    {% liquid
+      assign lowkey_layout = false
+      if request.page_type == 'index'
+        assign lowkey_layout = true
+      elsif request.page_type == 'page'
+        if template.suffix == 'contact' or template.suffix == 'faq'
+          assign lowkey_layout = true
+        endif
+      endif
+    %}
+    {% if lowkey_layout %}
       {% render 'lowkey-type' %}
     {% endif %}
     {%- render 'card-hover-effect-styles' -%}
@@ -41,7 +51,7 @@
 
     <div class="page-wrapper">
       <div id="header-group">
-        {% if request.page_type == 'index' %}
+        {% if lowkey_layout %}
           {% section 'lowkey-navigation' %}
         {% else %}
           {% sections 'header-group' %}
@@ -153,7 +163,7 @@
       </main>
 
       <footer>
-        {% if request.page_type == 'index' %}
+        {% if lowkey_layout %}
           {% section 'lowkey-footer' %}
         {% else %}
           {% sections 'footer-group' %}
