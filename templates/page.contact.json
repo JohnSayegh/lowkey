@@ -71,7 +71,8 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 60,
         "padding-block-end": 0
-      }
+      },
+      "disabled": true
     },
     "form": {
       "type": "section",
@@ -135,10 +136,21 @@
         "gradient_direction": "to top",
         "padding-block-start": 32,
         "padding-block-end": 70
+      },
+      "disabled": true
+    },
+    "lowkey_contact": {
+      "type": "lowkey-contact",
+      "settings": {
+        "heading": "Contact",
+        "emphasis": "us",
+        "lead": "Need a shade tip or help with an order? Send us a note. For order questions, include your order number.",
+        "button_label": "Send message"
       }
     }
   },
   "order": [
+    "lowkey_contact",
     "main",
     "form"
   ]

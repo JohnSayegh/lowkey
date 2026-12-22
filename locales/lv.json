@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Apturēt Gigi pastaigu",
+    "resume_walk": "Turpināt Gigi pastaigu",
+    "wishlist": "Vēlmju saraksts",
+    "wishlist_empty": "Pieskarieties preces sirsniņai, lai saglabātu to šeit."
+  },
   "accessibility": {
     "account": "Konts",
     "active_filters": "Aktīvie filtri:",

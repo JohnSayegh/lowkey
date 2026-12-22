@@ -1,0 +1,139 @@
+{% doc %}
+  Cocktail campaign with a responsive still life and the illustrated shade menu.
+  @param {section} section - Lowkey hero
+  @example
+  {% render 'lowkey-campaign', section: section %}
+{% enddoc %}
+
+{% render 'lowkey-styles' %}
+
+{% liquid
+  assign hero = section.settings
+  assign photo = hero.image_right
+  assign photo_url = 'lowkey-beauty-on-the-rocks.webp' | asset_url
+  if photo != blank
+    assign photo_url = photo | image_url: width: 500
+  endif
+  assign names = hero.menu | split: ','
+  assign symbols = 'martini,double-cherry,cube,kiss' | split: ','
+%}
+<div class="lk" style="--lk-accent: {{ hero.accent_color }};">
+  <div class="lk-hero spacing-style" style="--lk-photo: url('{{ photo_url | escape }}'); {% render 'spacing-style', settings: hero %}">
+    <div class="lk-hero__art">
+      {% if photo != blank %}
+        {{ photo | image_url: width: 2400 | image_tag: widths: '640, 900, 1200, 1536, 1920, 2400', sizes: '(max-width: 760px) 144vw, 70vw', loading: 'eager', fetchpriority: 'high' }}
+      {% else %}
+        <img src="{{ photo_url | escape }}" width="1536" height="1024" alt="{{ hero.photo_alt | escape }}" loading="eager" fetchpriority="high">
+      {% endif %}
+    </div>
+    <div class="lk-hero__copy">
+      <h1 class="lk-title">
+        {{ hero.headline | escape }}
+        {% if hero.emphasis != blank %}<br><em>{{ hero.emphasis | escape }}</em>{% endif %}
+        {% render 'lowkey-icon', name: 'shine' %}
+      </h1>
+      {% if hero.tagline != blank %}<p>{{ hero.tagline | escape }}</p>{% endif %}
+      {% if hero.button_label != blank %}
+        <a class="button lk-button" href="{{ hero.button_link | default: '#gloss-bar' | escape }}">{{ hero.button_label | escape }}</a>
+      {% endif %}
+    </div>
+  </div>
+  {% if names.size > 0 %}
+    {% capture strip %}
+      <div class="lk-ribbon__line">
+        {% for name in names %}
+          {% assign i = forloop.index0 | modulo: 4 %}
+          {% render 'lowkey-icon', name: symbols[i] %}
+          <span>{{ name | strip | escape }}</span>
+        {% endfor %}
+      </div>
+    {% endcapture %}
+    <div class="lk-ribbon" aria-hidden="true" dir="ltr">
+      <div class="lk-ribbon__track">{% for n in (1..4) %}{{ strip }}{% endfor %}</div>
+    </div>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .lk-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: max(33rem,45vw);
+    background: linear-gradient(103deg,#f8d9e0 0%,#f7d4dd 48%,#f7cfd7 100%);
+  }
+  .lk-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--lk-photo) left 45% / 400% auto;
+    opacity: .38;
+  }
+  .lk-hero__art {
+    position: absolute;
+    z-index: -1;
+    bottom: -7%;
+    right: 0;
+    width: 69%;
+    padding-top: 12%;
+    background: linear-gradient(90deg,#f5d2d9,#f5cfd7 30%,#f7d0d9 65%,#f4ccd4 91%);
+    mask-image: linear-gradient(90deg, transparent, #000 27%), linear-gradient(180deg,transparent,#000 20%);
+    mask-composite: intersect;
+    pointer-events: none;
+  }
+  .lk-hero__art img { width: 100%; aspect-ratio: 3/2; object-fit: cover; mask-image: linear-gradient(180deg,transparent,#000 .64%); }
+  .lk-hero__copy { position: relative; margin-left: 7.15%; margin-right: auto; padding-block: 1rem; width: 43%; }
+  .lk-hero .lk-title {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    font-size: clamp(4.8rem,9.05vw,13.5rem);
+    line-height: .99;
+    letter-spacing: -.064em;
+    margin-left: -.046em;
+  }
+  .lk-hero .lk-title em { display: inline-block; letter-spacing: -.063em; word-spacing: .02em; transform: translate(-.018em,-.015em); }
+  .lk-hero .lk-title svg { position: absolute; top: -.08em; right: -.67em; width: .59em; height: .63em; transform: rotate(3deg); }
+  .lk-hero__copy p {
+    font-size: clamp(1.06rem,1.4vw,1.6rem);
+    line-height: 1.4;
+    letter-spacing: -.023em;
+    text-wrap: balance;
+    margin-block: clamp(1.25rem,2.1vw,2.6rem) clamp(1.5rem,2.1vw,2.75rem);
+    max-width: 41vw;
+  }
+  .lk-hero .lk-button { font-size: clamp(.875rem,1.03vw,1.125rem); min-width: clamp(13.4rem,16vw,18.25rem); min-height: clamp(3.45rem,4.1vw,4.8rem); }
+  .lk-ribbon { height: clamp(3.25rem,4vw,4.9rem); display: flex; align-items: center; background: var(--lk-red); color: var(--lk-paper); overflow: hidden; }
+  .lk-ribbon__track,.lk-ribbon__line { display: flex; align-items: center; width: max-content; flex: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lk-ribbon__track { animation: lk-marquee 50s linear infinite; }
+    .lk-ribbon:hover .lk-ribbon__track { animation-play-state: paused; }
+  }
+  .lk-ribbon__line { gap: clamp(2.35rem,3.75vw,5.3rem); padding-right: clamp(2.35rem,3.75vw,5.3rem); }
+  .lk-ribbon span { font: italic 600 clamp(1.05rem,1.42vw,1.7rem)/1 var(--font-body--family); text-transform: uppercase; letter-spacing: .015em; white-space: nowrap; }
+  .lk-ribbon svg { width: 2em; height: 2em; font-size: clamp(.94rem,1.2vw,1.5rem); overflow: visible; }
+  @keyframes lk-marquee { to { transform: translateX(-25%); } }
+  @media (min-width: 761px) and (max-width: 1170px) {
+    .lk-hero { min-height: max(27rem,49vw); }
+    .lk-hero__art { width: max(73%,40rem); bottom: -5%; }
+    .lk-hero__copy { margin-left: 5.4%; }
+    .lk-hero__copy p { max-width: 35vw; }
+    .lk-hero .lk-title { font-size: 9.1vw; }
+  }
+  @media (max-width: 760px) {
+    .lk-hero { display: block; min-height: 0; padding-bottom: calc(91vw + var(--padding-block-end)); background: linear-gradient(150deg,#f8d8df 2%,#f6d1d9 80%); }
+    .lk-hero__art { width: 144%; right: 0; bottom: -1.6vw; padding-top: 26%; mask-image: linear-gradient(180deg,transparent,#000 21%); mask-composite: add; }
+    .lk-hero__copy { margin: 0; width: 100%; text-align: center; display: flex; align-items: center; flex-direction: column; padding: 2rem 0 2.15rem; }
+    .lk-hero .lk-title { max-width: 81%; font-size: min(16.8vw,6.7rem); letter-spacing: -.063em; line-height: .97; margin: 0; }
+    .lk-hero .lk-title svg { width: .52em; height: .6em; right: -.57em; top: -.11em; }
+    .lk-hero__copy p { width: 80%; max-width: 17.5rem; font-size: 1.025rem; line-height: 1.36; margin: 1.1rem auto 1.28rem; }
+    .lk-hero .lk-button { min-height: 3rem; min-width: 12rem; padding: .8rem 1.8rem; }
+    .lk-ribbon { height: 2.95rem; }
+    .lk-ribbon span { font-size: 1rem; }
+    .lk-ribbon__line { gap: 2rem; padding-right: 2rem; }
+    .lk-ribbon svg { font-size: .92rem; }
+  }
+{% endstylesheet %}

@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Wstrzymaj spacer Gigi",
+    "resume_walk": "Wznów spacer Gigi",
+    "wishlist": "Ulubione",
+    "wishlist_empty": "Dotknij serca przy produkcie, aby go tutaj zapisać."
+  },
   "blocks": {
     "load_video": "Załaduj film: {{ description }}",
     "sold_out": "Wyprzedane",

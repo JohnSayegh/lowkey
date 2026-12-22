@@ -9,272 +9,21 @@
  */
 {
   "sections": {
-    "section_Fh7TFQ": {
-      "type": "section",
-      "blocks": {
-        "text_rp4af4": {
-          "type": "text",
-          "name": "t:names.text",
-          "settings": {
-            "text": "<p>Fashion for the wild at heart. Build your capsule collection and adorn it with iconic pieces to create a style that’s uniquely yours. </p>",
-            "width": "fit-content",
-            "max_width": "narrow",
-            "alignment": "left",
-            "type_preset": "paragraph",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "logo_knJtLx": {
-          "type": "logo",
-          "name": "t:names.logo",
-          "settings": {
-            "inverse": false,
-            "font": "heading",
-            "unit": "percent",
-            "percent_width": 75,
-            "pixel_height": 48,
-            "custom_mobile_size": false,
-            "unit_mobile": "percent",
-            "percent_width_mobile": 100,
-            "pixel_height_mobile": 120,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "text_rp4af4",
-        "logo_knJtLx"
-      ],
-      "name": "t:names.section",
+    "lowkey_hero": {
+      "type": "lowkey-hero",
       "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 80,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "{{ settings.color_palette.color1 }}",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 48,
-        "padding-block-end": 80
-      }
-    },
-    "collection_list_FFV7jq": {
-      "type": "collection-list",
-      "blocks": {
-        "static-collection-card": {
-          "type": "_collection-card",
-          "name": "t:names.collection_card",
-          "static": true,
-          "settings": {
-            "placement": "below_image",
-            "horizontal_alignment": "center",
-            "vertical_alignment": "flex-start",
-            "collection_card_gap": 8,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0
-          },
-          "blocks": {
-            "collection_title_MbKUEr": {
-              "type": "collection-title",
-              "name": "t:names.collection_title",
-              "settings": {
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h5",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": true,
-                "background_color": "#ffffff",
-                "text_color": "{{ settings.color_palette.foreground }}",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 4,
-                "padding-inline-start": 8,
-                "padding-inline-end": 8
-              },
-              "blocks": {}
-            },
-            "collection-card-image": {
-              "type": "_collection-card-image",
-              "name": "t:names.collection_card_image",
-              "static": true,
-              "settings": {
-                "image_ratio": "portrait",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "collection_title_MbKUEr"
-          ]
-        }
-      },
-      "name": "t:names.collections_grid",
-      "settings": {
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "columns": 6,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 48,
-        "bento_gap": 8,
-        "rows_gap": 24,
-        "max_collections": 4,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "gap": 12,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 40,
-        "padding-block-end": 50
-      }
-    },
-    "featured_product_pW7dEU": {
-      "type": "featured-product",
-      "blocks": {
-        "media": {
-          "type": "_media-without-appearance",
-          "name": "t:names.product_media",
-          "static": true,
-          "settings": {
-            "media_type": "image",
-            "video_loop": true,
-            "video_autoplay": false,
-            "image_position": "cover",
-            "video_position": "cover"
-          },
-          "blocks": {}
-        },
-        "featured-product": {
-          "type": "_featured-product",
-          "name": "t:names.product",
-          "static": true,
-          "settings": {},
-          "blocks": {
-            "featured-product-title": {
-              "type": "product-title",
-              "name": "t:names.title",
-              "static": true,
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h5",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "featured-product-price": {
-              "type": "_featured-product-price",
-              "name": "t:names.price",
-              "static": true,
-              "settings": {
-                "show_sale_price_first": true,
-                "type_preset": ""
-              },
-              "blocks": {}
-            },
-            "featured-product-gallery": {
-              "type": "_featured-product-gallery",
-              "name": "t:names.image",
-              "static": true,
-              "settings": {
-                "image_ratio": "adapt",
-                "constrain_to_viewport": "contain"
-              },
-              "blocks": {}
-            },
-            "featured-product-swatches": {
-              "type": "swatches",
-              "name": "t:names.swatches",
-              "static": true,
-              "settings": {
-                "product_swatches_alignment": "flex-start",
-                "product_swatches_alignment_mobile": "flex-start",
-                "hide_padding": true,
-                "product_swatches_padding_top": 4,
-                "product_swatches_padding_bottom": 0,
-                "product_swatches_padding_left": 0,
-                "product_swatches_padding_right": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": []
-        }
-      },
-      "name": "t:names.featured_product",
-      "settings": {
-        "layout": "media-left",
-        "background_color": "{{ settings.color_palette.color3 }}",
+        "tagline": "Cocktail-inspired lip glosses, served with a twist.",
+        "accent_color": "#df202c",
+        "frame_color": "#111111",
+        "min_height": 800,
         "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-end": 0,
+        "campaign": true,
+        "headline": "Beauty on",
+        "emphasis": "the Rocks",
+        "photo_alt": "Two Lowkey glosses nestled in an ice-filled coupe with red cherries",
+        "menu": "Espresso Martini, Cosmo, On Ice, Neat",
+        "button_label": "Shop the glosses"
       }
     },
     "product_list_8kR3Hb": {
@@ -313,56 +62,8 @@
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
-          "blocks": {
-            "product_list_text_jWLgBb": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }} </h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "collection_link_button_WJVkjn": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "SHOP ALL",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
-                "link_text_color": "{{ settings.color_palette.color1 }}",
-                "width": "fit-content",
-                "custom_width": 21,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 50
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_jWLgBb",
-            "collection_link_button_WJVkjn"
-          ]
+          "blocks": {},
+          "block_order": []
         },
         "static-product-card": {
           "type": "_product-card",
@@ -407,7 +108,7 @@
                 "horizontal_alignment": "space-between",
                 "vertical_alignment": "flex-start",
                 "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
+                "horizontal_alignment_flex_direction_column": "center",
                 "vertical_alignment_flex_direction_column": "flex-start",
                 "gap": 4,
                 "width": "fill",
@@ -442,10 +143,10 @@
                   "settings": {
                     "content_direction": "column",
                     "vertical_on_mobile": true,
-                    "horizontal_alignment": "flex-start",
+                    "horizontal_alignment": "center",
                     "vertical_alignment": "center",
                     "align_baseline": false,
-                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "horizontal_alignment_flex_direction_column": "center",
                     "vertical_alignment_flex_direction_column": "flex-start",
                     "gap": 4,
                     "width": "fill",
@@ -480,7 +181,7 @@
                       "settings": {
                         "width": "fit-content",
                         "max_width": "normal",
-                        "alignment": "left",
+                        "alignment": "center",
                         "type_preset": "h5",
                         "font": "var(--font-body--family)",
                         "font_size": "1rem",
@@ -488,7 +189,7 @@
                         "letter_spacing": "normal",
                         "case": "none",
                         "wrap": "pretty",
-                        "text_color": "",
+                        "text_color": "#D42A2A",
                         "background": false,
                         "background_color": "#00000026",
                         "corner_radius": 0,
@@ -507,7 +208,7 @@
                         "show_tax_info": false,
                         "type_preset": "h6",
                         "width": "100%",
-                        "alignment": "left",
+                        "alignment": "center",
                         "font": "var(--font-body--family)",
                         "font_size": "1rem",
                         "line_height": "normal",
@@ -555,162 +256,261 @@
       },
       "name": "t:names.product_list",
       "settings": {
-        "collection": "all",
+        "collection": "glosses",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 4,
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
-        "columns_gap": 12,
-        "rows_gap": 36,
+        "columns_gap": 32,
+        "rows_gap": 48,
         "icons_style": "arrow",
         "icons_shape": "none",
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
         "gap": 24,
         "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 45,
-        "padding-block-end": 18
-      }
-    },
-    "collection_list_iAQiBH": {
-      "type": "collection-list",
-      "blocks": {
-        "static-collection-card": {
-          "type": "_collection-card",
-          "name": "t:names.collection_card",
-          "static": true,
-          "settings": {
-            "placement": "on_image",
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "flex-start",
-            "collection_card_gap": 8,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0
-          },
-          "blocks": {
-            "collection_title_RHWy4T": {
-              "type": "collection-title",
-              "name": "t:names.collection_title",
-              "settings": {
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h5",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "text_color": "{{ settings.color_palette.foreground }}",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "collection-card-image": {
-              "type": "_collection-card-image",
-              "name": "t:names.collection_card_image",
-              "static": true,
-              "settings": {
-                "image_ratio": "portrait",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "collection_title_RHWy4T"
-          ]
-        }
+        "padding-block-start": 96,
+        "padding-block-end": 96
       },
-      "name": "t:names.collections_carousel",
+      "disabled": true
+    },
+    "lowkey_shop_more": {
+      "type": "lowkey-link-band",
       "settings": {
-        "layout_type": "carousel",
-        "carousel_on_mobile": false,
-        "columns": 3,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 0,
-        "bento_gap": 8,
-        "rows_gap": 8,
-        "max_collections": 4,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "full-width",
-        "gap": 12,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 24,
+        "text": "Shop more!",
+        "link": "shopify://collections/all",
+        "background_color": "#EC3A39",
+        "text_color": "#FFFFFF"
+      },
+      "disabled": true
+    },
+    "lowkey_spotlight": {
+      "type": "lowkey-product-spotlight",
+      "settings": {
+        "product": "espresso-martini",
+        "fallback_title": "Espresso Martini",
+        "accent_color": "#D42A2A",
+        "min_height": 800
+      },
+      "disabled": true
+    },
+    "lowkey_gigi_band": {
+      "type": "lowkey-gigi-band",
+      "settings": {
+        "walking": true,
+        "repeat_count": 3,
+        "image_height": 250,
+        "background_color": "#ECC8C5",
+        "padding-block-start": 0,
         "padding-block-end": 0
       }
     },
-    "marquee_9AMajF": {
-      "type": "marquee",
+    "gloss_bar": {
+      "type": "lowkey-shelf",
+      "settings": {
+        "collection": "glosses",
+        "heading": "The",
+        "emphasis": "Gloss",
+        "suffix": "Bar",
+        "add": "Add to bag",
+        "coming": "Coming soon",
+        "find": "Find my shade",
+        "shade_finder": true,
+        "question2": "What’s the plan?",
+        "night": "Going out",
+        "day": "Keeping it lowkey"
+      },
       "blocks": {
-        "text_RGxHtE": {
-          "type": "text",
+        "glosses_1": {
+          "type": "feature",
           "settings": {
-            "text": "<h1><a href=\"/collections/all\" title=\"All products\">SHOP NOW </a></h1>",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h1",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "tight",
-            "letter_spacing": "tight",
-            "case": "none",
-            "wrap": "nowrap",
-            "text_color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "product": "espresso-martini",
+            "fallback_title": "Espresso Martini",
+            "art": "espresso",
+            "pairing": "A coffee brown for a late dinner and one more round."
+          }
+        },
+        "glosses_2": {
+          "type": "feature",
+          "settings": {
+            "product": "cosmo",
+            "fallback_title": "Cosmo",
+            "art": "cosmo",
+            "pairing": "A little pink shine for a night out with friends."
+          }
+        },
+        "glosses_3": {
+          "type": "feature",
+          "settings": {
+            "product": "on-ice",
+            "fallback_title": "On Ice",
+            "art": "ice",
+            "pairing": "A warm brown for an iced coffee and a slow afternoon."
+          }
+        },
+        "glosses_4": {
+          "type": "feature",
+          "settings": {
+            "product": "neat",
+            "fallback_title": "Neat",
+            "art": "neat",
+            "pairing": "A touch of pink for an easy, no-plans kind of day."
+          }
         }
       },
       "block_order": [
-        "text_RGxHtE"
-      ],
-      "name": "t:names.marquee_section",
+        "glosses_1",
+        "glosses_2",
+        "glosses_3",
+        "glosses_4"
+      ]
+    },
+    "lowkey_intro": {
+      "type": "lowkey-story",
       "settings": {
-        "movement_direction": "normal",
-        "background_color": "{{ settings.color_palette.color2 }}",
-        "padding-block-start": 48,
-        "padding-block-end": 48,
-        "gap_between_elements": 100
+        "meet_gigi": true,
+        "heading": "Meet",
+        "emphasis": "Gigi.",
+        "photo_alt": "Close-up of glossy lips and a cherry-red manicure",
+        "lead": "She’s a cocktail jigger in knee-high boots and the face of Lowkey. Her only rule? You deserve a treat, sipped or glossed.",
+        "body": "<p>Our lip gloss menu takes its cues from the bar. Tell Gigi your mood and she’ll pick your order.</p>",
+        "button_label": "Let Gigi pick",
+        "accent_color": "#df202c",
+        "panel_color": "#f8d5dd"
+      }
+    },
+    "lowkey_merch": {
+      "type": "lowkey-shelf",
+      "settings": {
+        "collection": "merch",
+        "heading": "Lowkey",
+        "emphasis": "Merch",
+        "add": "Add to bag",
+        "coming": "Coming soon",
+        "shade_finder": false
+      },
+      "blocks": {
+        "merch_1": {
+          "type": "feature",
+          "settings": {
+            "product": "lowkey-t-shirt-pink",
+            "fallback_title": "Lowkey T-Shirt Pink",
+            "art": "pink_tee"
+          }
+        },
+        "merch_2": {
+          "type": "feature",
+          "settings": {
+            "product": "lowkey-t-shirt-red",
+            "fallback_title": "Lowkey T-Shirt Red",
+            "art": "red_tee"
+          }
+        },
+        "merch_3": {
+          "type": "feature",
+          "settings": {
+            "product": "jigger",
+            "fallback_title": "Jigger",
+            "art": "jigger"
+          }
+        },
+        "merch_4": {
+          "type": "feature",
+          "settings": {
+            "product": "pouch",
+            "fallback_title": "Pouch",
+            "art": "pouch"
+          }
+        }
+      },
+      "block_order": [
+        "merch_1",
+        "merch_2",
+        "merch_3",
+        "merch_4"
+      ]
+    },
+    "lowkey_faq": {
+      "type": "lowkey-faq",
+      "settings": {
+        "heading": "FAQ",
+        "lead": "A little help with the menu."
+      },
+      "blocks": {
+        "shade": {
+          "type": "question",
+          "settings": {
+            "heading": "Which gloss should I try first?",
+            "answer": "If you like brown glosses, start with Espresso Martini or On Ice. Prefer pink? Try Cosmo or Neat."
+          }
+        },
+        "finder": {
+          "type": "question",
+          "settings": {
+            "heading": "How does Find my shade work?",
+            "answer": "In the Gloss Bar, choose brown or pink and tell Gigi your plans. She’ll pick an available gloss for you. You can see the product, add it to your bag or try again."
+          }
+        },
+        "merch": {
+          "type": "question",
+          "settings": {
+            "heading": "Where can I find the pouch and jigger?",
+            "answer": "The pouch and jigger are in Merch, along with both Lowkey T-shirts."
+          }
+        },
+        "sizing": {
+          "type": "question",
+          "settings": {
+            "heading": "How can I check the fit of a T-shirt?",
+            "answer": "Send us a message before ordering. Tell us whether you’re looking at the red or pink T-shirt and which measurements you need."
+          }
+        },
+        "delivery": {
+          "type": "question",
+          "settings": {
+            "heading": "Where can I check delivery costs?",
+            "answer": "Enter your delivery address at checkout to see the available shipping options and costs before placing your order."
+          }
+        },
+        "order": {
+          "type": "question",
+          "settings": {
+            "heading": "How can I ask about an order?",
+            "answer": "Contact us using the email address you used at checkout. Include your order number and what you need help with so we can look it up."
+          }
+        }
+      },
+      "block_order": [
+        "shade",
+        "finder",
+        "merch",
+        "sizing",
+        "delivery",
+        "order"
+      ]
+    },
+    "lowkey_contact": {
+      "type": "lowkey-contact",
+      "settings": {
+        "heading": "Contact",
+        "emphasis": "us",
+        "lead": "Need a shade tip or help with an order? Send us a note. For order questions, include your order number.",
+        "button_label": "Send message"
       }
     }
   },
   "order": [
-    "section_Fh7TFQ",
-    "collection_list_FFV7jq",
-    "featured_product_pW7dEU",
+    "lowkey_hero",
+    "gloss_bar",
+    "lowkey_intro",
+    "lowkey_merch",
+    "lowkey_faq",
+    "lowkey_contact",
+    "lowkey_gigi_band",
     "product_list_8kR3Hb",
-    "collection_list_iAQiBH",
-    "marquee_9AMajF"
+    "lowkey_shop_more",
+    "lowkey_spotlight"
   ]
 }

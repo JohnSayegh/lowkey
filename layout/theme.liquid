@@ -19,6 +19,19 @@
 
     {%- render 'meta-tags' -%}
     {%- render 'stylesheets' -%}
+    {% liquid
+      assign lowkey_layout = false
+      if request.page_type == 'index'
+        assign lowkey_layout = true
+      elsif request.page_type == 'page'
+        if template.suffix == 'contact' or template.suffix == 'faq'
+          assign lowkey_layout = true
+        endif
+      endif
+    %}
+    {% if lowkey_layout %}
+      {% render 'lowkey-type' %}
+    {% endif %}
     {%- render 'card-hover-effect-styles' -%}
     {%- render 'scripts' -%}
     {%- render 'theme-styles-variables' -%}
@@ -38,7 +51,11 @@
 
     <div class="page-wrapper">
       <div id="header-group">
-        {% sections 'header-group' %}
+        {% if lowkey_layout %}
+          {% section 'lowkey-navigation' %}
+        {% else %}
+          {% sections 'header-group' %}
+        {% endif %}
       </div>
 
       <script>
@@ -146,7 +163,11 @@
       </main>
 
       <footer>
-        {% sections 'footer-group' %}
+        {% if lowkey_layout %}
+          {% section 'lowkey-footer' %}
+        {% else %}
+          {% sections 'footer-group' %}
+        {% endif %}
       </footer>
     </div>
 

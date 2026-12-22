@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Posa en pausa el passeig de la Gigi",
+    "resume_walk": "Reprèn el passeig de la Gigi",
+    "wishlist": "Preferits",
+    "wishlist_empty": "Toca el cor d’un producte per desar-lo aquí."
+  },
   "accessibility": {
     "account": "Compte",
     "active_filters": "Filtres actius:",

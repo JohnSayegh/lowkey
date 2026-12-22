@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Pausatu Gigiren ibilaldia",
+    "resume_walk": "Jarraitu Gigiren ibilaldiarekin",
+    "wishlist": "Gogokoak",
+    "wishlist_empty": "Sakatu produktu bateko bihotza hemen gordetzeko."
+  },
   "accessibility": {
     "account": "Kontua",
     "active_filters": "Iragazki aktiboak:",

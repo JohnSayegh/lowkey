@@ -1,0 +1,27 @@
+{% doc %}
+  Link to the branded page when it exists or the same section on the homepage.
+  @param {object} labels - The navigation or footer settings
+  @example
+  {% render 'lowkey-help-links', labels: section.settings %}
+{% enddoc %}
+
+{% liquid
+  assign faq = pages['faq'] | default: pages['faqs']
+  assign contact = pages['contact'] | default: pages['contact-us']
+  assign faq_url = routes.root_url | append: '#faq'
+  assign contact_url = routes.root_url | append: '#contact-us'
+  if faq.url != blank
+    assign faq_url = faq.url
+    unless faq.template_suffix == 'faq'
+      assign faq_url = faq_url | append: '?view=faq'
+    endunless
+  endif
+  if contact.url != blank
+    assign contact_url = contact.url
+    unless contact.template_suffix == 'contact'
+      assign contact_url = contact_url | append: '?view=contact'
+    endunless
+  endif
+%}
+<a href="{{ faq_url | escape }}">{{ labels.faq | escape }}</a>
+<a href="{{ contact_url | escape }}">{{ labels.contact | escape }}</a>

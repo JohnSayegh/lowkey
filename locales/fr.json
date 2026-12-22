@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Suspendre la marche de Gigi",
+    "resume_walk": "Reprendre la marche de Gigi",
+    "wishlist": "Favoris",
+    "wishlist_empty": "Touchez le cœur d’un produit pour l’enregistrer ici."
+  },
   "blocks": {
     "load_video": "Charger la vidéo : {{ description }}",
     "sold_out": "Épuisé",

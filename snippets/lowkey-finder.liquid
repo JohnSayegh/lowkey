@@ -1,0 +1,108 @@
+{% doc %}
+  Two-step shade matching using the available glosses on this shelf and their Shopify forms.
+  @param {section} section - The Gloss Bar
+  @example
+  {% render 'lowkey-finder', section: section %}
+{% enddoc %}
+
+{% render 'lowkey-styles' %}
+
+{% assign quiz = section.settings %}
+<lowkey-finder>
+  <dialog class="lk-modal lk-quiz" ref="popup" aria-label="{{ quiz.find | escape }}">
+    <button type="button" class="lk-plain lk-close" on:click="/close" aria-label="{{ 'accessibility.close_dialog' | t | escape }}">
+      {% render 'lowkey-icon', name: 'close' %}
+    </button>
+    <div class="lk-quiz__body">
+      <div ref="tone">
+        <img class="lk-quiz__gigi" src="{{ 'lowkey-gigi-front.webp' | asset_url }}" width="308" height="700" alt="" loading="lazy">
+        <div class="lk-label">{{ quiz.find | escape }}<span ref="firstStep"> · 1 / 2</span></div>
+        <h3 class="lk-title" tabindex="-1">{{ quiz.question1 | escape }}</h3>
+        <button type="button" class="lk-plain lk-option" ref="brown" on:click="/selectBrown">
+          <i class="lk-brown" aria-hidden="true"></i>
+          <span>{{ quiz.brown | escape }}<small></small></span>
+        </button>
+        <button type="button" class="lk-plain lk-option" ref="pink" on:click="/selectPink">
+          <i class="lk-pink" aria-hidden="true"></i>
+          <span>{{ quiz.pink | escape }}<small></small></span>
+        </button>
+      </div>
+      <div ref="mood" hidden>
+        <img class="lk-quiz__gigi" src="{{ 'lowkey-gigi-excited.webp' | asset_url }}" width="308" height="700" alt="" loading="lazy">
+        <div class="lk-label">{{ quiz.find | escape }}<span ref="secondStep"> · 2 / 2</span></div>
+        <h3 class="lk-title" tabindex="-1">{{ quiz.question2 | escape }}</h3>
+        <button type="button" class="lk-plain lk-option" ref="night" on:click="/evening">
+          <i class="lk-option__photo" aria-hidden="true"></i>
+          <span>{{ quiz.night | escape }}<small></small></span>
+        </button>
+        <button type="button" class="lk-plain lk-option" ref="day" on:click="/day">
+          <i class="lk-option__photo" aria-hidden="true"></i>
+          <span>{{ quiz.day | escape }}<small></small></span>
+        </button>
+        <button type="button" class="lk-plain lk-underlined lk-quiz__back" ref="back" on:click="/start">{{ 'actions.back' | t }}</button>
+      </div>
+      <div ref="result" hidden>
+        <div class="lk-result__art" ref="photo"></div>
+        <div class="lk-label">{{ quiz.result | escape }}</div>
+        <h3 class="lk-title" ref="title" tabindex="-1"></h3>
+        <p ref="pairing"></p>
+        <button type="button" class="button lk-button" ref="buy" on:click="/buy"></button>
+        <div class="lk-result__links">
+          <a ref="link" href="#gloss-bar" on:click="/close">{{ quiz.view | escape }}</a>
+          <button type="button" class="lk-plain lk-underlined" ref="restart" on:click="/start">{{ quiz.again | escape }}</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</lowkey-finder>
+
+{% stylesheet %}
+  .lk .lk-modal.lk-quiz { max-height: calc(100dvh - 2rem); max-width: calc(100vw - 2rem); }
+  .lk-quiz__body { padding: 3.25rem clamp(1.25rem, 6vw, 3rem) 2.65rem; }
+  .lk-quiz__body .lk-label { color: var(--lk-red); }
+  .lk-quiz__body .lk-title {
+    margin-block: .8rem 1.65rem;
+    font-size: clamp(2.15rem, 7vw, 3.15rem);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  .lk-quiz__gigi { width: auto; height: clamp(4rem, 13dvh, 7rem); margin: 0 auto 1.25rem; mix-blend-mode: multiply; }
+  .lk-quiz__body .lk-option {
+    display: flex;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--lk-line);
+    border-radius: .65rem;
+    gap: 1rem;
+    justify-content: flex-start;
+    text-align: start;
+    font-size: 1.13rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .lk-quiz__body .lk-option:hover, .lk-quiz__body .lk-option:focus-visible { background: #ffeded; border-color: var(--lk-red); }
+  .lk-quiz__body .lk-option small { display: block; font-weight: 400; color: #71454b; font-size: .9rem; margin-top: .3rem; }
+  .lk-option:not([hidden]) + .lk-option { margin-block-start: .85rem; }
+  .lk-option i { display: block; flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; overflow: hidden; }
+  .lk-option .lk-option__photo { width: 3.1rem; height: 3.1rem; }
+  .lk-brown { background: radial-gradient(circle at 36% 27%,#ffc3ac,#aa5545 23%,#77392f 80%); }
+  .lk-pink { background: radial-gradient(circle at 36% 27%,#fff,#f7cdc9 23%,#eeb2b5 80%); }
+  .lk-quiz .lk-quiz__back { margin-block-start: .85rem; }
+  .lk-result__art { width: min(12.7rem, 65%, 26dvh); border-radius: 50%; overflow: hidden; margin: 0 auto 1.6rem; }
+  .lk-quiz__body .lk-button { margin-block-start: 1.5rem; width: 100%; }
+  .lk-quiz__body .lk-result__links { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 1.5rem; margin-block-start: .7rem; }
+  .lk-quiz__body .lk-result__links a { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .32em; }
+  .lk-quiz__body :is(.lk-quiz__back,.lk-result__links a,.lk-result__links button) { min-height: 44px; }
+  @media (max-width: 480px) {
+    .lk-quiz__body { padding: 3rem clamp(1.1rem, 6vw, 1.75rem) 1.75rem; }
+    .lk-quiz__body .lk-option { padding: .9rem; gap: .8rem; font-size: 1.05rem; }
+    .lk-quiz__body .lk-title { margin-block-end: 1.25rem; }
+    .lk-quiz__body .lk-button { padding-inline: .75rem; }
+  }
+  @media (max-height: 530px) {
+    .lk-quiz__gigi { display: none; }
+    .lk-quiz__body { padding-block: 3.25rem 1.25rem; }
+    .lk-quiz__body .lk-title { margin-block: .45rem 1rem; font-size: 2.1rem; }
+    .lk-quiz__body .lk-option { padding-block: .6rem; }
+  }
+{% endstylesheet %}

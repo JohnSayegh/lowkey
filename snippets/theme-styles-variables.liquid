@@ -172,6 +172,26 @@
     --font-accent--family: {{ settings.type_accent_font.family }}, {{ settings.type_accent_font.fallback_families }};
     --font-accent--style: {{ settings.type_accent_font.style }};
     --font-accent--weight: {{ settings.type_accent_font.weight }};
+    {%- if settings.type_helvetica_stack -%}
+      {%- liquid
+        assign brand_style = 'normal'
+        if settings.type_italic
+          assign brand_style = 'italic'
+        endif
+      -%}
+      --font-body--family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-body--style: {{ brand_style }};
+      --font-body--weight: 400;
+      --font-subheading--family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-subheading--style: {{ brand_style }};
+      --font-subheading--weight: 500;
+      --font-heading--family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-heading--style: {{ brand_style }};
+      --font-heading--weight: 700;
+      --font-accent--family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-accent--style: {{ brand_style }};
+      --font-accent--weight: 700;
+    {%- endif -%}
 
     /* Margin sizes */
     --font-heading--spacing: 0.25em;

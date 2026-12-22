@@ -1,0 +1,170 @@
+{% comment %}
+  Section contract.
+  A heading over a row of illustrations with captions, such as Gigi's expressions.
+  Each figure is a section block so merchants can add, remove and reorder them.
+  @example
+  <!-- "Gigi's moods" row on the About page -->
+{% endcomment %}
+
+<div class="section lowkey-moods spacing-style" style="{% render 'spacing-style', settings: section.settings %}; --lowkey-accent: {{ section.settings.accent_color }};">
+  {%- if section.settings.heading != blank -%}
+    <h2 class="lowkey-moods__heading">{{ section.settings.heading | escape }}</h2>
+  {%- endif -%}
+  <div class="lowkey-moods__grid">
+    {%- for block in section.blocks -%}
+      <figure class="lowkey-moods__item" {{ block.shopify_attributes }}>
+        <div class="lowkey-moods__media">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 600 | image_tag: widths: '300, 600', sizes: '(min-width: 750px) 18vw, 45vw', loading: 'lazy', class: 'lowkey-moods__image' }}
+          {%- elsif block.settings.default_asset != blank -%}
+            <img src="{{ block.settings.default_asset | asset_url }}" alt="" width="308" height="700" loading="lazy" class="lowkey-moods__image">
+          {%- endif -%}
+        </div>
+        {%- if block.settings.caption != blank -%}
+          <figcaption class="lowkey-moods__caption">{{ block.settings.caption | escape }}</figcaption>
+        {%- endif -%}
+      </figure>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .lowkey-moods {
+    padding-inline: var(--page-margin, 20px);
+  }
+
+  .lowkey-moods__heading {
+    margin: 0 0 48px;
+    color: var(--lowkey-accent);
+  }
+
+  .lowkey-moods__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  .lowkey-moods__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+  }
+
+  .lowkey-moods__media {
+    display: flex;
+    align-items: flex-end;
+    height: 300px;
+  }
+
+  .lowkey-moods__image {
+    width: auto;
+    max-width: 100%;
+    max-height: 300px;
+    mix-blend-mode: multiply;
+  }
+
+  .lowkey-moods__caption {
+    color: var(--lowkey-accent);
+    font-family: var(--font-heading--family);
+    font-style: var(--font-heading--style);
+    font-weight: var(--font-heading--weight);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+  }
+
+  @media screen and (min-width: 750px) {
+    .lowkey-moods__grid {
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lowkey.names.moods",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:lowkey.settings.heading",
+      "default": "Gigi's moods"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "t:lowkey.settings.accent_color",
+      "default": "#D42A2A"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mood",
+      "name": "t:lowkey.names.mood",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:lowkey.settings.character_image"
+        },
+        {
+          "type": "select",
+          "id": "default_asset",
+          "label": "t:lowkey.settings.default_asset",
+          "options": [
+            { "value": "lowkey-gigi-excited.webp", "label": "t:lowkey.options.excited" },
+            { "value": "lowkey-gigi-happyinlove.webp", "label": "t:lowkey.options.in_love" },
+            { "value": "lowkey-gigi-shocked.webp", "label": "t:lowkey.options.shocked" },
+            { "value": "lowkey-gigi-jumping.webp", "label": "t:lowkey.options.jumping" },
+            { "value": "lowkey-gigi-side.webp", "label": "t:lowkey.options.too_cool" },
+            { "value": "lowkey-gigi-front.webp", "label": "t:lowkey.options.front" }
+          ],
+          "default": "lowkey-gigi-front.webp"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "t:lowkey.settings.caption"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lowkey.names.moods",
+      "category": "t:categories.storytelling",
+      "blocks": [
+        { "type": "mood", "settings": { "default_asset": "lowkey-gigi-excited.webp", "caption": "Excited" } },
+        { "type": "mood", "settings": { "default_asset": "lowkey-gigi-happyinlove.webp", "caption": "In love" } },
+        { "type": "mood", "settings": { "default_asset": "lowkey-gigi-shocked.webp", "caption": "Shocked" } },
+        { "type": "mood", "settings": { "default_asset": "lowkey-gigi-jumping.webp", "caption": "Jumping" } },
+        { "type": "mood", "settings": { "default_asset": "lowkey-gigi-side.webp", "caption": "Too cool" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

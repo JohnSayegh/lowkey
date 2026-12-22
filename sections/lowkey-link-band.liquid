@@ -1,0 +1,81 @@
+{% comment %}
+  Section contract.
+  A full-width coloured band holding one short uppercase call to action, linked as a whole.
+  @example
+  <!-- "SHOP MORE!" band on the home page, linking to the shop-all collection -->
+{% endcomment %}
+
+{% if section.settings.text != blank %}
+  <div class="section lowkey-link-band" style="--lowkey-band-bg: {{ section.settings.background_color }}; --lowkey-band-text: {{ section.settings.text_color }};">
+    {%- if section.settings.link != blank -%}
+      <a class="lowkey-link-band__inner" href="{{ section.settings.link }}">{{ section.settings.text | escape }}</a>
+    {%- else -%}
+      <p class="lowkey-link-band__inner">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .lowkey-link-band {
+    background: var(--lowkey-band-bg);
+  }
+
+  .lowkey-link-band__inner {
+    display: block;
+    margin: 0;
+    padding-block: 18px;
+    padding-inline: 20px;
+    color: var(--lowkey-band-text);
+    font-family: var(--font-heading--family);
+    font-style: var(--font-heading--style);
+    font-weight: var(--font-heading--weight);
+    font-size: 1.125rem;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  a.lowkey-link-band__inner:hover {
+    text-decoration: underline;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lowkey.names.link_band",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:lowkey.settings.text",
+      "default": "Shop more!"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:lowkey.settings.link"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "default": "#EC3A39"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:lowkey.settings.text_color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lowkey.names.link_band",
+      "category": "t:categories.banners"
+    }
+  ]
+}
+{% endschema %}

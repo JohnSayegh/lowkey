@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "lowkey": {
+    "pause_walk": "Pausa Gigis promenad",
+    "resume_walk": "Fortsätt Gigis promenad",
+    "wishlist": "Önskelista",
+    "wishlist_empty": "Tryck på hjärtat på en produkt för att spara den här."
+  },
   "blocks": {
     "load_video": "Ladda video: {{ description }}",
     "sold_out": "Slutsåld",
